@@ -13,6 +13,8 @@ shortcuts like => and ? And : Opperator and var.
 
 Better Use of new INput SYstem
 
+ScriptAble Objects 
+
 And animation-wise, I learned:
 
 To create Actual Human Models instead of Cartoonish people
@@ -28,9 +30,13 @@ This was one of the parts that AI told me to do (No Code was copied and pasted; 
 Next I also Learred how to use the => and the ? Functions. 
 
 The ? IS for conditionals to equal someting for example:
-lineardamping = Isgrounded? 10f : 2f; (Along those lines)\
+lineardamping = Isgrounded? 10f : 2f; (Along those lines)
+<img width="1007" height="44" alt="image" src="https://github.com/user-attachments/assets/5bc6668b-eb99-401f-bdaf-49272c99d1c6" />
+
 
 => is used for functions like private float ReturnNumber() => 5f;
+<img width="586" height="57" alt="image" src="https://github.com/user-attachments/assets/779e7fbb-ab22-43e3-9845-5f5b3b4a15e6" />
+
 
 And lastly, I learned VAR, which is a great shortcut for not having to specify the variable.
 
