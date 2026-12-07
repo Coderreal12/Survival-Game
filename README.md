@@ -15,7 +15,7 @@ Better Use of new Input System
 
 ScriptAble Objects 
 
-Unity's HDRP and Post Proccessing
+Unity's HDRP and Post Processing
 And animation-wise, I learned:
 
 To create Actual Human Models instead of Cartoonish people
@@ -44,8 +44,8 @@ And lastly, I learned VAR, which is a great shortcut for not having to specify t
 <img width="278" height="35" alt="image" src="https://github.com/user-attachments/assets/772ec8df-49b0-4dc4-abb9-66b8547255ba" />
 
 
-I also Learned how to use the input system better!
-  For my last game I kinda cheated, instead of using the actual Input Reference, I used either Keyboard. current or made an input without a reference, which is terrible. Also, Unity came with a BUNCH of controls in the Input Reference, which made things SO much easier! Infact its so good that you can play the game WITH a controller*  (Walk Run And I think Grab Although I dont know the controlls sooo uhhh Kinda But it works!).
+I also learned how to use the input system better!
+  For my last game, I kinda cheated, instead of using the actual Input Reference, I used either Keyboard. current or made an input without a reference, which is terrible. Also, Unity came with a BUNCH of controls in the Input Reference, which made things SO much easier! Infact its so good that you can play the game WITH a controller*  (Walk Run, and I think Grab, although I dont know the controls sooo uhhh Kinda But it works!).
   <img width="764" height="394" alt="image" src="https://github.com/user-attachments/assets/cc8567da-9f9d-4fec-845c-f90a76bc5e11" />
 
 I also started To learn how to use scriptable Obejcts!
@@ -60,4 +60,4 @@ I also started To learn how to use scriptable Obejcts!
 
 
 
-*Disclaimer* AI was used. This is becasue I wanted it to teach me all of these concepts, For example ENUMS, I didnt know  how to use them until now, I did use some tutorials however, I found that using AI to teach me and tell me what to do better with my code was best. No Code was AI Generated/Copy and pasted, (Other than the debuggging Feature in Visual studio where it says ASK... To solve. 
+*Disclaimer* AI was used. This is becasue I wanted it to teach me all of these concepts. For example ENUMS, I didnt know  how to use them until now, I did use some tutorials however, I found that using AI to teach me and tell me what to do better with my code was best. No Code was AI Generated/Copy and pasted, (Other than the debugging feature in Visual studio where it says ASK... To solve. 
