@@ -15,11 +15,13 @@ Better Use of new INput SYstem
 
 ScriptAble Objects 
 
+Untiys Hdrp and its effects
 And animation-wise, I learned:
 
 To create Actual Human Models instead of Cartoonish people
 To use Mixmos for rigging
-And The Fundimental BASICS of Inverse Kinematics.
+
+And the fundamental BASICS of Inverse Kinematics.
 
 First Lets start with state machines, Last week my code was terrible, I was WAYYYY to comfortable with using IF Else Statements and used the fact that I was using functions as an excuse. Take a look at a snippet of my new and improved code! For my movement script 
 <img width="1163" height="768" alt="image" src="https://github.com/user-attachments/assets/21e8d121-ddf9-4725-9c5c-8b6f7a25b468" />
@@ -39,7 +41,12 @@ lineardamping = Isgrounded? 10f : 2f; (Along those lines)
 
 
 And lastly, I learned VAR, which is a great shortcut for not having to specify the variable.
+<img width="278" height="35" alt="image" src="https://github.com/user-attachments/assets/772ec8df-49b0-4dc4-abb9-66b8547255ba" />
 
+
+I also Learned how to use the input system better!
+  For my last game I kinda cheated, instead of using the actual input Reference I used either Keyboard.current or made a Input WIthout a reference, which is terrible. Also, unity came with a BUNCH of controlls in the input reference which made things SO much easier!
+  
 
 
 
