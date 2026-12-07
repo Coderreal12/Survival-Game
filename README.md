@@ -1,0 +1,90 @@
+To Download:
+Go To https://jaxon8165.itch.io/survialgame-roughdraft
+Click Download: 
+<img width="126" height="56" alt="image" src="https://github.com/user-attachments/assets/40f1bad4-dda5-4f72-b3b4-69125622d06f" />
+Extract Folder
+<img width="370" height="284" alt="image" src="https://github.com/user-attachments/assets/65db9b25-f29e-47d5-bca6-dfb50369f0da" />
+open Extracted folder and double click the SurvivalGame.exe File
+<img width="470" height="711" alt="image" src="https://github.com/user-attachments/assets/43317acd-a4c4-4f4e-a313-12a1943107da" />
+
+
+
+Week 1:
+
+  I have learned MANY things this week.
+
+My main goal for this week was to write, neat, and easily scaleable code. Why? Becasue the last game I did the code was so bad that I couldn't add anything, and the animations I added were just terrible. 
+
+This week (coding-wise), I learned how to use
+
+State Machines
+Enums
+
+shortcuts like => and ? And : operator and var.
+
+Better Use of new Input System
+
+ScriptAble Objects 
+
+Unity's HDRP and Post Processing
+And animation-wise, I learned:
+
+To create Actual HumanISH Models instead of Cartoonish people
+
+To use Mixamo for rigging
+
+And the fundamental BASICS of Inverse Kinematics.
+
+First, let's start with state machines. Last week my code was terrible; I was WAYYYY too comfortable with using IF/ELSE statements and used the fact that I was using functions as an excuse. Take a look at a snippet of my new and improved code! For my movement script 
+<img width="1163" height="768" alt="image" src="https://github.com/user-attachments/assets/21e8d121-ddf9-4725-9c5c-8b6f7a25b468" />
+
+It works by having an enum work as a state machine so I dont have to use bools and turn one off or on each time. This makes everything much easier because it allows me to not worry about each condition individually.
+This was one of the parts that AI told me to do (No Code was copied and pasted; AI taught me enums and what made good code, and I took it from there).
+
+Next I also Learred how to use the => and the ? Functions. 
+
+The ? IS for conditionals to equal someting for example:
+lineardamping = Isgrounded? 10f : 2f; (Along those lines)
+<img width="1007" height="44" alt="image" src="https://github.com/user-attachments/assets/5bc6668b-eb99-401f-bdaf-49272c99d1c6" />
+
+
+=> is used for functions like private float ReturnNumber() => 5f;
+<img width="586" height="57" alt="image" src="https://github.com/user-attachments/assets/779e7fbb-ab22-43e3-9845-5f5b3b4a15e6" />
+
+
+And lastly, I learned VAR, which is a great shortcut for not having to specify the variable.
+<img width="278" height="35" alt="image" src="https://github.com/user-attachments/assets/772ec8df-49b0-4dc4-abb9-66b8547255ba" />
+
+
+I also learned how to use the input system better!
+  For my last game, I kinda cheated, instead of using the actual Input Reference, I used either Keyboard. current or made an input without a reference, which is terrible. Also, Unity came with a BUNCH of controls in the Input Reference, which made things SO much easier! Infact its so good that you can play the game WITH a controller*  (Walk Run, and I think Grab, although I dont know the controls sooo uhhh Kinda But it works!).
+  <img width="764" height="394" alt="image" src="https://github.com/user-attachments/assets/cc8567da-9f9d-4fec-845c-f90a76bc5e11" />
+
+I also started To learn how to use scriptable Obejcts!
+  Its bascilly a way of attching values to an item. What Was hard was actually getting it to work. How O managed was the Make a Monobehavior script HOLD the Scriptable Object and have other scripts reference it. 
+  <img width="305" height="207" alt="image" src="https://github.com/user-attachments/assets/6d4a6b3d-5584-4900-ab36-422ba8fe73b5" />
+  <img width="308" height="542" alt="image" src="https://github.com/user-attachments/assets/66df2dd5-18cb-405b-969d-922254f49ea6" />
+  <img width="527" height="189" alt="image" src="https://github.com/user-attachments/assets/a986e353-48d1-4f93-ba33-cba38215695b" />
+
+
+And finally, I made the game using Unity's HDRP!
+This allows for Stunning Graphics Compared to the normal URP.
+With that I also learned how to add visual effects such as motion and bloom and later into the development I want to add Things like lense distortion.
+Look at the graphics and Motion Blur.
+  <img width="548" height="310" alt="image" src="https://github.com/user-attachments/assets/39fe4b5c-0517-4143-90cd-2e3b2332059f" />
+
+Finally on the animation side:
+
+  I Started out with this Bad charcerr and almost used him until It turns out I rigged it terribly. So I created a new model and instead of trying to manualy Rig It I used Miximo. This was the biggest Game Changer EVER I used to spend hours rigging and animation and Miximo did it in 5 MINUTES. 
+  <img width="576" height="473" alt="image" src="https://github.com/user-attachments/assets/2f68531e-00cb-444c-bf8b-36bcd80b6da0" />
+  ![Uploading image.png…]()
+
+(This is what he looks like I know its amazing).
+
+And Finnaly I learned INverse Kinematics with the animation rigging add on in unity It works by getting a postion and then the hand movs to that position.
+
+This week was a great week for coding, Im pretty sure this is the best learning week I have ever delt with ever and a week where I learned the most.
+
+
+
+*Disclaimer* AI was used. This is becasue I wanted it to teach me all of these concepts. For example ENUMS, I didnt know  how to use them until now, I did use some tutorials however, I found that using AI to teach me and tell me what to do better with my code was best. No Code was AI Generated/Copy and pasted, (Other than the debugging feature in Visual studio where it says ASK... To solve. 
