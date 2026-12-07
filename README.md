@@ -1,3 +1,14 @@
+To Download:
+Go To https://jaxon8165.itch.io/survialgame-roughdraft
+Click Download: 
+<img width="126" height="56" alt="image" src="https://github.com/user-attachments/assets/40f1bad4-dda5-4f72-b3b4-69125622d06f" />
+Extract Folder
+<img width="370" height="284" alt="image" src="https://github.com/user-attachments/assets/65db9b25-f29e-47d5-bca6-dfb50369f0da" />
+open Extracted folder and double click the SurvivalGame.exe File
+![Uploading image.png…]()
+
+
+
 Week 1:
 
   I have learned MANY things this week.
