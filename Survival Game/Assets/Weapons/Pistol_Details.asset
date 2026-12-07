@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d71edfdc33beb147826fb69b652b015, type: 3}
   m_Name: Pistol_Details
   m_EditorClassIdentifier: Assembly-CSharp::WeaponScript
-  weaponType: Skbidi
+  weaponType: Gun
   fireRate: 0

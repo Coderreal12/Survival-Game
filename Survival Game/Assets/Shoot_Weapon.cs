@@ -31,6 +31,7 @@ public class Shoot_Weapon : MonoBehaviour
     }
     private void GetDetails()
     {
+        //Gets the Weapon script and then in that script get the Weapon Sscript data.
         data = Holding.GiveDetails().Returns();
         
         shootDuration = data.fireRate;

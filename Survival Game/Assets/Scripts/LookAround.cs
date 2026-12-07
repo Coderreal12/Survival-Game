@@ -1,13 +1,17 @@
 
 
 
+using Newtonsoft.Json.Bson;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 
 public class LookAround : MonoBehaviour
 {
-
+    [Header("Positions")]
+    [SerializeField] private Transform firstPersonPos;
+    [SerializeField] private Transform thirdPersonShiftPos;
     
 
 
@@ -31,7 +35,7 @@ public class LookAround : MonoBehaviour
     private int Mode;
     [Header("Rotations")]
     [SerializeField] private Transform Player;
-
+    bool SwitchCam;
 
     private enum MouseMode
     {
@@ -72,26 +76,44 @@ public class LookAround : MonoBehaviour
 
         ChangeViewPoint();
 
-        CameraPosition();
+        
 
         CheckMouseState();
         
         
     }
 
-
+    //Changes the viewPoint Of the Camera(Whichever Mode it is in)
     private void ChangeViewPoint()
     {
-        
+        switch (actualMode)
+        {
+            case MouseMode.firstPerson:
+                CameraPosition(firstPersonPos);
+                Camera.main.transform.position = firstPersonPos.position;
+                
+                
+                break;
+                
+            case MouseMode.thirdPersonShift:
+
+                Camera.main.transform.position = thirdPersonShiftPos.position;
+                CameraPosition(firstPersonPos);
+                break;
+        }
     }
+    
+    
 
-
-    private void CameraPosition()
+    
+    private void CameraPosition(Transform ViewMods)
     {
+
         InputValues();
 
         
-        transform.eulerAngles = new Vector3(X * Senstivity * -1f, Y * Senstivity , 0);
+
+        ViewMods.eulerAngles = new Vector3(X * Senstivity * -1f, Y * Senstivity , 0);
 
         //Might have to make something Local.
         

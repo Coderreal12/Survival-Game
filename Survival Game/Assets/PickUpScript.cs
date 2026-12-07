@@ -148,7 +148,6 @@ CharState = weaponState.HasItemEquiped;
         CharState = weaponState.DoesNotHaveItemEquiped;
         
         
-        //TO DO: CHANGE THE ANGLES INSTEAD OF THE POSTION????
 
     }
 
