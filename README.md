@@ -9,24 +9,24 @@ This week (coding-wise), I learned how to use
 State Machines
 Enums
 
-shortcuts like => and ? And : Opperator and var.
+shortcuts like => and ? And : operator and var.
 
-Better Use of new INput SYstem
+Better Use of new Input System
 
 ScriptAble Objects 
 
-Untiys Hdrp and its effects
+Unity's HDRP and Post Proccessing
 And animation-wise, I learned:
 
 To create Actual Human Models instead of Cartoonish people
-To use Mixmos for rigging
+To use Mixamo for rigging
 
 And the fundamental BASICS of Inverse Kinematics.
 
-First Lets start with state machines, Last week my code was terrible, I was WAYYYY to comfortable with using IF Else Statements and used the fact that I was using functions as an excuse. Take a look at a snippet of my new and improved code! For my movement script 
+First, let's start with state machines. Last week my code was terrible; I was WAYYYY too comfortable with using IF/ELSE statements and used the fact that I was using functions as an excuse. Take a look at a snippet of my new and improved code! For my movement script 
 <img width="1163" height="768" alt="image" src="https://github.com/user-attachments/assets/21e8d121-ddf9-4725-9c5c-8b6f7a25b468" />
 
-It works by having an enum work as a state machine so I dont have to use bools and turn one off or on each time. This makes everything Much easier because it allows me to not worry about each condition individually.
+It works by having an enum work as a state machine so I dont have to use bools and turn one off or on each time. This makes everything much easier because it allows me to not worry about each condition individually.
 This was one of the parts that AI told me to do (No Code was copied and pasted; AI taught me enums and what made good code, and I took it from there).
 
 Next I also Learred how to use the => and the ? Functions. 
@@ -45,8 +45,15 @@ And lastly, I learned VAR, which is a great shortcut for not having to specify t
 
 
 I also Learned how to use the input system better!
-  For my last game I kinda cheated, instead of using the actual input Reference I used either Keyboard.current or made a Input WIthout a reference, which is terrible. Also, unity came with a BUNCH of controlls in the input reference which made things SO much easier!
-  
+  For my last game I kinda cheated, instead of using the actual Input Reference, I used either Keyboard. current or made an input without a reference, which is terrible. Also, Unity came with a BUNCH of controls in the Input Reference, which made things SO much easier! Infact its so good that you can play the game WITH a controller*  (Walk Run And I think Grab Although I dont know the controlls sooo uhhh Kinda But it works!).
+  <img width="764" height="394" alt="image" src="https://github.com/user-attachments/assets/cc8567da-9f9d-4fec-845c-f90a76bc5e11" />
+
+I also started To learn how to use scriptable Obejcts!
+  Its bascilly a way of attching values to an item. What Was hard was actually getting it to work. How O managed was the Make a Monobehavior script HOLD the Scriptable Object and have other scripts reference it. 
+  <img width="305" height="207" alt="image" src="https://github.com/user-attachments/assets/6d4a6b3d-5584-4900-ab36-422ba8fe73b5" />
+  <img width="308" height="542" alt="image" src="https://github.com/user-attachments/assets/66df2dd5-18cb-405b-969d-922254f49ea6" />
+  <img width="527" height="189" alt="image" src="https://github.com/user-attachments/assets/a986e353-48d1-4f93-ba33-cba38215695b" />
+
 
 
 
