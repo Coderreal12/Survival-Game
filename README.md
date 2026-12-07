@@ -5,7 +5,7 @@ Click Download:
 Extract Folder
 <img width="370" height="284" alt="image" src="https://github.com/user-attachments/assets/65db9b25-f29e-47d5-bca6-dfb50369f0da" />
 open Extracted folder and double click the SurvivalGame.exe File
-![Uploading image.png…]()
+<img width="470" height="711" alt="image" src="https://github.com/user-attachments/assets/43317acd-a4c4-4f4e-a313-12a1943107da" />
 
 
 
@@ -29,7 +29,8 @@ ScriptAble Objects
 Unity's HDRP and Post Processing
 And animation-wise, I learned:
 
-To create Actual Human Models instead of Cartoonish people
+To create Actual HumanISH Models instead of Cartoonish people
+
 To use Mixamo for rigging
 
 And the fundamental BASICS of Inverse Kinematics.
@@ -66,13 +67,23 @@ I also started To learn how to use scriptable Obejcts!
   <img width="527" height="189" alt="image" src="https://github.com/user-attachments/assets/a986e353-48d1-4f93-ba33-cba38215695b" />
 
 
-And Finall I made the game using Unitys HRDP!
+And finally, I made the game using Unity's HDRP!
 This allows for Stunning Graphics Compared to the normal URP.
 With that I also learned how to add visual effects such as motion and bloom and later into the development I want to add Things like lense distortion.
 Look at the graphics and Motion Blur.
   <img width="548" height="310" alt="image" src="https://github.com/user-attachments/assets/39fe4b5c-0517-4143-90cd-2e3b2332059f" />
 
+Finally on the animation side:
 
+  I Started out with this Bad charcerr and almost used him until It turns out I rigged it terribly. So I created a new model and instead of trying to manualy Rig It I used Miximo. This was the biggest Game Changer EVER I used to spend hours rigging and animation and Miximo did it in 5 MINUTES. 
+  <img width="576" height="473" alt="image" src="https://github.com/user-attachments/assets/2f68531e-00cb-444c-bf8b-36bcd80b6da0" />
+  ![Uploading image.png…]()
+
+(This is what he looks like I know its amazing).
+
+And Finnaly I learned INverse Kinematics with the animation rigging add on in unity It works by getting a postion and then the hand movs to that position.
+
+This week was a great week for coding, Im pretty sure this is the best learning week I have ever delt with ever and a week where I learned the most.
 
 
 
