@@ -55,6 +55,11 @@ I also started To learn how to use scriptable Obejcts!
   <img width="527" height="189" alt="image" src="https://github.com/user-attachments/assets/a986e353-48d1-4f93-ba33-cba38215695b" />
 
 
+And Finall I made the game using Unitys HRDP!
+This allows for Stunning Graphics Compared to the normal URP.
+With that I also learned how to add visual effects such as motion and bloom and later into the development I want to add Things like lense distortion.
+Look at the graphics and Motion Blur.
+  <img width="548" height="310" alt="image" src="https://github.com/user-attachments/assets/39fe4b5c-0517-4143-90cd-2e3b2332059f" />
 
 
 
