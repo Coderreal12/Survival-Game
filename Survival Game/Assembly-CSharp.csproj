@@ -70,6 +70,7 @@
     <Compile Include="Assets\PickUpScript.cs" />
     <Compile Include="Assets\Scripts\LookAround.cs" />
     <Compile Include="Assets\Weapons\WeaponScript.cs" />
+    <Compile Include="Assets\controllAnimations.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
     <Compile Include="Assets\Object_Data.cs" />
     <Compile Include="Assets\Scripts\Move_Script.cs" />

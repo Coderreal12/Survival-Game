@@ -17,6 +17,9 @@ public class Move_Script : MonoBehaviour
     private Rigidbody Rigid;
     float RealSpeed;
 
+    //For Animation They Cant use Enums :(.
+    
+
     [Header("SphereCast")]
     [SerializeField] private Transform SphereCastPosition;
     [SerializeField] private string[] Grounds;
@@ -35,7 +38,7 @@ public class Move_Script : MonoBehaviour
     }
 
 
-    private enum PlayerMovementStates
+    public enum PlayerMovementStates
     {
         Idle,
         Walking,
@@ -175,5 +178,7 @@ public class Move_Script : MonoBehaviour
         
         
     }
+
+    public PlayerMovementStates giveState() => Playerstates;
 
 }

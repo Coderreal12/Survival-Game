@@ -9,11 +9,8 @@ using UnityEngine.InputSystem;
 public class PickUpScript : MonoBehaviour
 {
     [Header("Animations ")]
-    
-
-
-    
-    
+    [SerializeField] private Transform hint;
+   
 
     [Header("Input Systems")]
     [SerializeField] private InputActionReference pickUp;
@@ -31,6 +28,7 @@ public class PickUpScript : MonoBehaviour
     private RaycastHit Hit;
     private Collider[] tempColliders;
     Vector3 startPos;
+
     public enum weaponState
         {
                 HasItemEquiped,
@@ -123,8 +121,8 @@ CharState = weaponState.HasItemEquiped;
 
     private void Holding()
     {
-
         
+        hint.position = GrabPoint.position;
 
         if (pickUp.action.WasPressedThisFrame())
         {
@@ -154,4 +152,7 @@ CharState = weaponState.HasItemEquiped;
     public weaponState Show() => CharState;
 
     public Object_Data GiveDetails() => Hit.collider.GetComponent<Object_Data>();
+
+    public weaponState giveState() => CharState;
+
 }
