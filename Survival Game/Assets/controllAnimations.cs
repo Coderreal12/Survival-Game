@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEngine.Animations.Rigging;
 
 public class controllAnimations : MonoBehaviour
 {
     [SerializeField] private Animator animatorReference;
+    [SerializeField] private TwoBoneIKConstraint inverseKinematic;
     private PickUpScript gunScript;
     private Move_Script moveScript;
 
@@ -11,6 +13,8 @@ public class controllAnimations : MonoBehaviour
     float Sprinting;
     bool Walking;
     bool Holding;
+    bool falling;
+    float inverseWeight;
 
     void Start()
     {
@@ -33,13 +37,17 @@ public class controllAnimations : MonoBehaviour
         animatorReference.SetFloat("Speed", Sprinting);
         animatorReference.SetBool("Walking", Walking);
         animatorReference.SetBool("Holding", Holding);
+        animatorReference.SetBool("Falling", falling);
+        inverseKinematic.weight = inverseWeight;
     }
 
 
     private void definebools()
     {
-Sprinting = moveScript.giveState() == Move_Script.PlayerMovementStates.sprinting ? 2 : 1;
-        Walking = moveScript.giveState() == Move_Script.PlayerMovementStates.sprinting ? false : true;
+        Sprinting = moveScript.giveState() == Move_Script.PlayerMovementStates.sprinting ? 2 : 1;
+        Walking = moveScript.giveState() == Move_Script.PlayerMovementStates.Walking || moveScript.giveState() == Move_Script.PlayerMovementStates.sprinting ? true : false;
         Holding = gunScript.giveState() == PickUpScript.weaponState.HasItemEquiped ? true : false;
+        falling = moveScript.giveState() == Move_Script.PlayerMovementStates.Falling ? true : false;
+        inverseWeight = gunScript.giveState() == PickUpScript.weaponState.HasItemEquiped ? 1 : 0; 
     }
 }
