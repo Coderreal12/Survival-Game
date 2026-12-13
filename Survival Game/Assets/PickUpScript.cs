@@ -56,7 +56,7 @@ public class PickUpScript : MonoBehaviour
    private void  CheckPick()
     {
         Ray ray =  Makeray();
-        Debug.DrawRay(ray.origin, ray.direction + Camera.main.transform.forward * MaxDistance, Color.red);
+        //Debug.DrawRay(ray.origin, ray.direction + Camera.main.transform.forward * MaxDistance, Color.red);
             CharState = pickUp.action.WasPressedThisFrame() && Physics.Raycast(ray, out Hit, MaxDistance, Weapons) ? weaponState.ProcessOfGrabbing : CharState;
         
     }
@@ -129,6 +129,7 @@ CharState = weaponState.HasItemEquiped;
             Release();
             
         }
+
     }
     private void Release()
     {

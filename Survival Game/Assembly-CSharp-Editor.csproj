@@ -1421,6 +1421,10 @@
       <Project>{0B2DF8BC-26A3-F141-8627-06506CE9D1F1}</Project>
       <Name>Unity.Rendering.LightTransport.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.AI.Navigation.csproj">
+      <Project>{3901B1F1-FC4F-EE1F-790E-92C84420E9E1}</Project>
+      <Name>Unity.AI.Navigation</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.ShaderLibrary.csproj">
       <Project>{B043AB6F-405C-9AAB-3FB1-DC67CDC763F4}</Project>
       <Name>Unity.RenderPipelines.Core.ShaderLibrary</Name>
@@ -1437,9 +1441,9 @@
       <Project>{E9CEB351-EFFE-E56B-A6C3-B0AEF7B62FC2}</Project>
       <Name>Unity.Splines.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.TestTools.CodeCoverage.Editor.csproj">
-      <Project>{BCC47423-4557-24D2-C393-3FE6CD36E440}</Project>
-      <Name>Unity.TestTools.CodeCoverage.Editor</Name>
+    <ProjectReference Include="Unity.AI.Navigation.Updater.csproj">
+      <Project>{DA26FAB8-A163-4C0A-2577-D6EE17E3B561}</Project>
+      <Name>Unity.AI.Navigation.Updater</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Timeline.csproj">
       <Project>{58746E17-F22D-6721-075F-3455D372C74E}</Project>
@@ -1448,6 +1452,10 @@
     <ProjectReference Include="Unity.TestTools.CodeCoverage.Editor.OpenCover.Model.csproj">
       <Project>{FE389002-2B7F-5035-7E1B-3FD49207C608}</Project>
       <Name>Unity.TestTools.CodeCoverage.Editor.OpenCover.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AI.Navigation.Editor.csproj">
+      <Project>{9D5C0EC4-7CC5-9B5E-4362-F281D6A84A05}</Project>
+      <Name>Unity.AI.Navigation.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.PathTracing.Runtime.csproj">
       <Project>{A9C58E47-678D-D298-2C11-CF6F5524990A}</Project>
@@ -1460,6 +1468,10 @@
     <ProjectReference Include="Unity.Animation.Rigging.Editor.csproj">
       <Project>{A1CE5228-85D6-D784-B97D-50851C4D58A0}</Project>
       <Name>Unity.Animation.Rigging.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.TestTools.CodeCoverage.Editor.csproj">
+      <Project>{BCC47423-4557-24D2-C393-3FE6CD36E440}</Project>
+      <Name>Unity.TestTools.CodeCoverage.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.Shared.csproj">
       <Project>{A060F32A-079D-D773-330B-E252F0609007}</Project>
@@ -1512,6 +1524,10 @@
     <ProjectReference Include="Unity.Rider.Editor.csproj">
       <Project>{7A4746E2-87D0-888D-19CD-1C69C7CAFBD9}</Project>
       <Name>Unity.Rider.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AI.Navigation.Editor.ConversionSystem.csproj">
+      <Project>{365C8C14-F44B-DB8F-7EBE-4F0DFFD5BE10}</Project>
+      <Name>Unity.AI.Navigation.Editor.ConversionSystem</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.InternalAPIEditorBridge.ShaderGraph.Editor.csproj">
       <Project>{806CF822-44B9-2B10-1C36-D11EB7970C71}</Project>

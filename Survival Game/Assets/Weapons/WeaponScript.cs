@@ -6,7 +6,8 @@ public class WeaponScript : ScriptableObject
 {
     [SerializeField] public string weaponType;
     [SerializeField] public float fireRate;
-
+    [SerializeField] public float Damage;
+    
     
 }
  

@@ -2,6 +2,7 @@
   "dependencies": {
     "com.daniel-geo.unityhackatime": "https://github.com/daniel-geo/unity-hackatime.git#package",
     "com.prenominal.realtimecsg": "https://github.com/Nuklear-Interactive/Realtime-CSG-2.0.git",
+    "com.unity.ai.navigation": "2.0.17",
     "com.unity.animation.rigging": "1.4.1",
     "com.unity.cinemachine": "3.1.8",
     "com.unity.collab-proxy": "2.13.6",

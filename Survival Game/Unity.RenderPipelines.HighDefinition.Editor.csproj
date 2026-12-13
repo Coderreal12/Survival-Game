@@ -399,9 +399,9 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Editor\Material\Water\ShaderGraph\Node\EvaluateSimulationCaustics_Water.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Editor\VFXGraph\Outputs\VFXLitQuadStripOutput.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Editor\RenderPipeline\HDRenderPipelineEditor.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Editor\RenderPipeline\Settings\HDRenderingLayersLimitSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Editor\Water\WaterSurface\WaterSurfaceEditor.Tooltips.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Editor\AssetProcessors\ModelPostProcessor.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Editor\RenderPipeline\Settings\HDRenderingLayersLimitSettings.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Editor\PackageInfo.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Editor\Material\UIBlocks\DecalSurfaceOptionsUIBlock.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Editor\Material\Lit\ShaderGraph\LitSurfaceOptionPropertyBlock.cs" />

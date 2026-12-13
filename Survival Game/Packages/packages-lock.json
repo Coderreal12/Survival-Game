@@ -16,6 +16,15 @@
       },
       "hash": "2c2270858b2ab6ef371768fdb60746c26d1f914d"
     },
+    "com.unity.ai.navigation": {
+      "version": "2.0.17",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.modules.ai": "1.0.0"
+      },
+      "url": "https://packages.unity.com"
+    },
     "com.unity.animation.rigging": {
       "version": "1.4.1",
       "depth": 0,

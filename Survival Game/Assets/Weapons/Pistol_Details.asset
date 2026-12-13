@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Pistol_Details
   m_EditorClassIdentifier: Assembly-CSharp::WeaponScript
   weaponType: Gun
-  fireRate: 0
+  fireRate: 0.5
+  Damage: 20
