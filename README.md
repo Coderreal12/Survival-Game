@@ -21,12 +21,14 @@ A working Graphics Menu.
 
 First My pride and joy is my state machine for the enemy AI. IT has 3 states: Patrol, Idle, and Chasing. Each one has its separarte features
 First the Patroll. It works by having it alterntate through the idle and the patroll, First It Bevcomes idle, Sets a random time between 3 and 6 seconds; once that time is up, it moves onto patrol. This then sets a destination and moves back onto Idle.
-However the animation Works by checking if the navmesh (More info On that soon) Has a destination NOT the actual state which I made and found very intereseting. 
+However the animation Works by checking if the navmesh (More info On that soon) Has a destination NOT the actual state which I made and found very interesting. 
 
-Next We have my favorite feature EVER programmed and that is a visual system. I like it the most because I designed it myslef and it was VERY scalable. I First started out with a single raycast that looks foward to detect the player however this raises 2 issues
+Next We have my favorite feature EVER programmed and that is a visual system. I like it the most because I designed it myself and it was VERY scalable. I first started out with a single raycast that looks foward to detect the player however this raises 2 issues
 1. It will look at the player through walls.
 2. It wont LOOK at the player.
-   For Problem 1. I made TWO raycasts Shoot out, first one uses the normal vision length to detect any walls, if it does then get the hit.point and the raycasts starting point 
+   For Problem 1. I made TWO raycasts Shoot out, first one uses the normal vision length to detect any walls. If it does, then get the hit. point and the raycast's starting point, find the distance and make the raycast THAT DISTANCE. Which is AWESOME because not only does it look professional when looking at it from the Debug.drawRay, but it also Creates a fully working vision system. Thats not even the best part. But by making some variables in the function temporary, it allows me to be able to make MULTIPLE raycasts, and with a simple for each loop I have a system that simultaneously checks for a wall, adjusts the Length of the raycast and Controll the Zombie from ONE function.
+   And then for the Look at the player problem all I had to do was parent it to the zombie armiture since the navmesh got me covered (Navmesh is THE GOAT).
+    
 
 Week 1:
 
