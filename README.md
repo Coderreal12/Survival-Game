@@ -6,8 +6,27 @@ Extract Folder
 <img width="370" height="284" alt="image" src="https://github.com/user-attachments/assets/65db9b25-f29e-47d5-bca6-dfb50369f0da" />
 open Extracted folder and double click the SurvivalGame.exe File
 <img width="470" height="711" alt="image" src="https://github.com/user-attachments/assets/43317acd-a4c4-4f4e-a313-12a1943107da" />
+Week 2:
+Less Learning but more sharpening my skills this week.
+This week I made/Learned.
+
+A state machine for Enemy AI
+
+Using Navmesh to make an AI
+
+Make A working Gun
+
+A working Graphics Menu.
 
 
+First My pride and joy is my state machine for the enemy AI. IT has 3 states: Patrol, Idle, and Chasing. Each one has its separarte features
+First the Patroll. It works by having it alterntate through the idle and the patroll, First It Bevcomes idle, Sets a random time between 3 and 6 seconds; once that time is up, it moves onto patrol. This then sets a destination and moves back onto Idle.
+However the animation Works by checking if the navmesh (More info On that soon) Has a destination NOT the actual state which I made and found very intereseting. 
+
+Next We have my favorite feature EVER programmed and that is a visual system. I like it the most because I designed it myslef and it was VERY scalable. I First started out with a single raycast that looks foward to detect the player however this raises 2 issues
+1. It will look at the player through walls.
+2. It wont LOOK at the player.
+   For Problem 1. I made TWO raycasts Shoot out, first one uses the normal vision length to detect any walls, if it does then get the hit.point and the raycasts starting point 
 
 Week 1:
 
