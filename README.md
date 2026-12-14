@@ -28,7 +28,18 @@ Next We have my favorite feature EVER programmed and that is a visual system. I 
 2. It wont LOOK at the player.
    For Problem 1. I made TWO raycasts Shoot out, first one uses the normal vision length to detect any walls. If it does, then get the hit. point and the raycast's starting point, find the distance and make the raycast THAT DISTANCE. Which is AWESOME because not only does it look professional when looking at it from the Debug.drawRay, but it also Creates a fully working vision system. Thats not even the best part. But by making some variables in the function temporary, it allows me to be able to make MULTIPLE raycasts, and with a simple for each loop I have a system that simultaneously checks for a wall, adjusts the Length of the raycast and Controll the Zombie from ONE function.
    And then for the Look at the player problem all I had to do was parent it to the zombie armiture since the navmesh got me covered (Navmesh is THE GOAT).
-    
+
+   After that I Made an actual Working gun. While at first I thought I could just add a force to a bullet and then spawn it at the gun point I was SO wrong. This is becasue The Bullets Trajectory changes with distance. So instead I set out a raycast if it does not detect anything the bullt just does the normal
+   add force (Its not like it was going to hit anything anyway) But if it DOES hit something then you find the Direction from the bulllet to the Hit.Point which is basically Hit.point - Gun.position. and then add a force in THAT direction and it WORKS!
+   I also use Scriptable Objects so when I get to making more guns I just have to change the varibles like damage and Bullet speed.
+
+   Next I made a working Menu for the graphics. While I made this kinda to dip my toes into the world of postprocessing It does work really well. In the menu it pauses the game and then you can adjust either the chromatic abbaration or the lense distortion and you can return.
+
+   And lastly I learned how to use navmesh. While I have been avoiding it for a while it turns out that it wasnt that hard to learn. All you have to do is paint the surface and then make the agent the zombie and then do some coding and your done! Above explains how I incorporated it but its was very cool!
+
+   That's about it, However somethings I didnt mention was just how optimized and clean my code is, that is why I was able to learn many things, it is becasue My code is so much better than before that now I just add to either add a new enum and it works.
+
+   Anyways I will be working on it for week 3 too so stay tuned!
 
 Week 1:
 
