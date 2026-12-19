@@ -1,6 +1,5 @@
 
-using NUnit.Framework;
-using Unity.Cinemachine;
+
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,7 +9,7 @@ public class Shoot_Weapon : MonoBehaviour
     //Scripts
     private PickUpScript Holding;
     private WeaponScript data;
-
+    private Kill_Zombie killScript;
     //Strings
     private string gunType;
 
@@ -40,13 +39,14 @@ public class Shoot_Weapon : MonoBehaviour
     void Start()
     {
         Holding = gameObject.GetComponent<PickUpScript>();
+        killScript = gameObject.GetComponent<Kill_Zombie>();
     }
 
     // Update is called once per frame
     void Update()
     {
         
-
+        
         //if the Playerstatte has an item equiped
         if (Holding.Show() == PickUpScript.weaponState.HasItemEquiped) Shoot();
 
@@ -85,6 +85,7 @@ public class Shoot_Weapon : MonoBehaviour
             
         time = 0;
         tempGame = Instantiate(Bullet);
+        killScript.bullets.Add(tempGame);
         tempGame.transform.position = shootPoint.position;
         tempGame.transform.rotation = grabPoint.rotation;
         var temprigid = tempGame.GetComponent<Rigidbody>();
@@ -116,4 +117,7 @@ public class Shoot_Weapon : MonoBehaviour
 
     Ray Makeray() => Camera.main.ScreenPointToRay(new Vector2(Screen.width / 2, Screen.height / 2));
 
+   
+
+    
 }
