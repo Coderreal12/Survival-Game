@@ -1,6 +1,4 @@
 
-using Unity.Mathematics;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class AttackPlayer : MonoBehaviour
@@ -9,8 +7,15 @@ public class AttackPlayer : MonoBehaviour
     [SerializeField] private Transform boxCenter;
     [SerializeField] private Transform Zombiefoward;
     [SerializeField] private Vector3 halfExtents;
+    [SerializeField] private float maxDis;
 
-    private RaycastHit Hit;
+    [Header("Attacking variables")]
+    [SerializeField] private float attackCooldown;
+    [SerializeField] private float attackDamage;
+    private float time;
+    private Health PlayerHealth;
+    private GameObject player;
+    public bool attckAnim;
     void Start()
     {
         
@@ -19,7 +24,47 @@ public class AttackPlayer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Physics.BoxCast(boxCenter.position,halfExtents,boxCenter.forward,out Hit,boxCenter.rotation,100f,LayerMask.GetMask("Player"))) Debug.Log(Hit.collider);
+        
+        time += Time.deltaTime;
+
+        //Makes the boxcast to check the attack.
+        player = CheckBox();
+        //Attaches the Playerhealth script;
+        PlayerHealth = checkAttack()? player.GetComponent<Health>() : null;
+        //Checks and attacks if the conditions are met.
+        AttackCooldown();
+
+
+
+
+    }
+
+    private GameObject CheckBox()
+    {
+        //Checks once for the collider(it does not matter which one it is).
+        foreach(Collider cols in Physics.OverlapBox(boxCenter.position,halfExtents,boxCenter.rotation,LayerMask.GetMask("Player")))
+        {
+            return cols.gameObject;
+            
+        }
+        return null;
+    }
+
+    public bool checkAttack() => player is null? false : true;
+    private void AttackCooldown()
+    {
+       if (time >= attackCooldown && PlayerHealth is not null)
+        {
+            attckAnim = true;
+            Attack();
+            time = 0;
+        } 
+
+    }
+
+    private void Attack()
+    {
+        PlayerHealth.Attack(attackDamage);
     }
 
     private void OnDrawGizmos()

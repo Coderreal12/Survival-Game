@@ -70,7 +70,7 @@ foreach (GameObject Bullet in bullets)
     private void killZombie(RaycastHit TempHit, Rigidbody Bullet)
     {
         //Debug.Log(Bullet.linearVelocity.magnitude);
-if (TempHit.collider != null && TempHit.collider.CompareTag("EditorOnly") && Bullet.linearVelocity.magnitude >= minBulletSpeed)
+if (TempHit.collider != null && TempHit.collider.CompareTag("Zombie") && Bullet.linearVelocity.magnitude >= minBulletSpeed)
         {
             
             TempHit.collider.GetComponentInParent<Die>().joint = TempHit.collider.GetComponent<Rigidbody>();

@@ -41,7 +41,7 @@ public class Enemy_Controller : MonoBehaviour
         zombieState = ZombieState.Patrolling;
 
         Idletime = Random.Range(3, 6);
-        InvokeRepeating(nameof(All), 0f, 0.3f);
+        
     }
 
    
@@ -50,6 +50,7 @@ public class Enemy_Controller : MonoBehaviour
         
 
 zombieStates();
+        All();
     }
     
 
