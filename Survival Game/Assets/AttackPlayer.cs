@@ -1,4 +1,6 @@
+
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class AttackPlayer : MonoBehaviour
@@ -7,7 +9,8 @@ public class AttackPlayer : MonoBehaviour
     [SerializeField] private Transform boxCenter;
     [SerializeField] private Transform Zombiefoward;
     [SerializeField] private Vector3 halfExtents;
-    
+
+    private RaycastHit Hit;
     void Start()
     {
         
@@ -16,7 +19,7 @@ public class AttackPlayer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Physics.BoxCast(boxCenter.position, halfExtents, Zombiefoward.forward, boxCenter.rotation)) Debug.Log("I Sould Be doing somethign");
+        if (Physics.BoxCast(boxCenter.position,halfExtents,boxCenter.forward,out Hit,boxCenter.rotation,100f,LayerMask.GetMask("Player"))) Debug.Log(Hit.collider);
     }
 
     private void OnDrawGizmos()

@@ -169,7 +169,7 @@ private void Patroll()
 
 
         //If this doesnt work then when it is at its point mainual stop it.
-        Debug.Log(Zombie.hasPath);
+        //Debug.Log(Zombie.hasPath);
         
     }
 
