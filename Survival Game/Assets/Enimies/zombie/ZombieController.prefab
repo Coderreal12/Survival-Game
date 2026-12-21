@@ -1335,7 +1335,7 @@ MonoBehaviour:
   sightsParent: {fileID: 6683412739321032667}
   MaxSight: 20
   Zombie: {fileID: 4252618249951717613}
-  BufferTimeMax: 0.025
+  BufferTimeMax: 0.05
   zombieState: 0
 --- !u!54 &420461765837787752
 Rigidbody:
@@ -1380,6 +1380,11 @@ MonoBehaviour:
   Zombiefoward: {fileID: 8520693394866209180}
   halfExtents: {x: 1, y: 1, z: 1}
   maxDis: 0
+  handBoxCenter: {fileID: 8208743804920347723}
+  handHalfExtents: {x: 0.6, y: 0.6, z: 0.6}
+  attackCooldown: 1
+  attackDamage: 10
+  attckAnim: 0
 --- !u!1 &3767536847864261726
 GameObject:
   m_ObjectHideFlags: 0

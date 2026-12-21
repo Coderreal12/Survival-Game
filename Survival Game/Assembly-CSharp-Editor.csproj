@@ -787,10 +787,6 @@
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\TextMateSharp\TextMateSharpPlastic.Grammars.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Unity.VisualScripting.YamlDotNet">
-      <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Collections.LowLevel.ILSupport">
       <HintPath>Library\PackageCache\com.unity.collections@ec2c217e4cb2\Unity.Collections.LowLevel.ILSupport\Unity.Collections.LowLevel.ILSupport.dll</HintPath>
       <Private>False</Private>
@@ -823,20 +819,8 @@
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\log4netPlastic.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Unity.VisualScripting.IonicZip">
-      <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\DotNetZip\Unity.VisualScripting.IonicZip.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.VisualScripting.Antlr3.Runtime">
-      <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Newtonsoft.Json">
       <HintPath>Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64\Runtime\Newtonsoft.Json.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.VisualScripting.TextureAssets">
-      <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\EditorAssetResources\Unity.VisualScripting.TextureAssets.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Mono.Cecil">
@@ -1433,10 +1417,6 @@
       <Project>{11E49EAA-A0D7-687D-8BB5-3B844F581E35}</Project>
       <Name>Unity.InputSystem.ForUI.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.SettingsProvider.Editor.csproj">
-      <Project>{F047534B-9B9A-1755-7938-2E3F0546E925}</Project>
-      <Name>Unity.VisualScripting.SettingsProvider.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.Splines.Editor.csproj">
       <Project>{E9CEB351-EFFE-E56B-A6C3-B0AEF7B62FC2}</Project>
       <Name>Unity.Splines.Editor</Name>
@@ -1481,10 +1461,6 @@
       <Project>{6C765C4D-1C7A-1D82-5821-1DD85D8BB984}</Project>
       <Name>Unity.InternalAPIEngineBridge.RenderPipelines.Core.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.Shared.Editor.csproj">
-      <Project>{B31278A8-599C-3265-A5D6-C2F29492AE1E}</Project>
-      <Name>Unity.VisualScripting.Shared.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.PlasticSCM.Editor.csproj">
       <Project>{432F5633-B45C-6FD6-7190-261C1B1B6B39}</Project>
       <Name>Unity.PlasticSCM.Editor</Name>
@@ -1496,10 +1472,6 @@
     <ProjectReference Include="Unity.Burst.Editor.csproj">
       <Project>{12CD087A-0026-5B62-36C0-4CC485460AD5}</Project>
       <Name>Unity.Burst.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.Core.csproj">
-      <Project>{78BDFE18-A097-96FB-8441-5CAEA4149CAE}</Project>
-      <Name>Unity.VisualScripting.Core</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Cinemachine.Editor.csproj">
       <Project>{276443E7-3E5D-D123-C4B9-3EA04E2CB044}</Project>
@@ -1537,10 +1509,6 @@
       <Project>{8E75B0A2-C0E0-462C-9680-EE8FD02A708D}</Project>
       <Name>Unity.RenderPipelines.Core.Runtime</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.Flow.csproj">
-      <Project>{79BE3B51-AE18-6DE0-A3AA-2298709307A1}</Project>
-      <Name>Unity.VisualScripting.Flow</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.csproj">
       <Project>{D5D31DA3-1BF4-F8F8-FDB7-D20887209EC7}</Project>
       <Name>Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary</Name>
@@ -1552,10 +1520,6 @@
     <ProjectReference Include="Unity.PlasticSCM.Editor.Assistant.csproj">
       <Project>{FDE47BBC-E1EA-A649-AC34-03D4BF467709}</Project>
       <Name>Unity.PlasticSCM.Editor.Assistant</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.Flow.Editor.csproj">
-      <Project>{BD998C99-8D1A-272E-6D54-2B3CE08FD63C}</Project>
-      <Name>Unity.VisualScripting.Flow.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.VisualStudio.Editor.csproj">
       <Project>{E7F82C78-B428-724E-A92C-9C3FC0D15872}</Project>
@@ -1580,10 +1544,6 @@
     <ProjectReference Include="Unity.Timeline.Editor.csproj">
       <Project>{5404B090-6D23-8D57-5471-E502D7EC5165}</Project>
       <Name>Unity.Timeline.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.State.Editor.csproj">
-      <Project>{AF371089-D801-5E9A-B7BC-F03BF12EE7A4}</Project>
-      <Name>Unity.VisualScripting.State.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.VisualEffectGraph.Runtime.csproj">
       <Project>{1B35F970-E420-8388-C28B-969DCBCEF9C3}</Project>
@@ -1613,10 +1573,6 @@
       <Project>{893AFA07-20AD-4DCC-A018-B766B46DCA0B}</Project>
       <Name>Unity.Burst</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.Core.Editor.csproj">
-      <Project>{A7028744-BD79-111D-161E-11CA1C269C05}</Project>
-      <Name>Unity.VisualScripting.Core.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.InternalAPIEngineBridge.004.csproj">
       <Project>{D5B8748B-5840-7FE3-F889-D231CB65D08F}</Project>
       <Name>Unity.InternalAPIEngineBridge.004</Name>
@@ -1632,10 +1588,6 @@
     <ProjectReference Include="RealtimeCSG.Editor.csproj">
       <Project>{64582176-76D6-B5EC-A127-DED13C75B936}</Project>
       <Name>RealtimeCSG.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.State.csproj">
-      <Project>{EABD4883-32B1-BED1-0DC5-02EB841E101D}</Project>
-      <Name>Unity.VisualScripting.State</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared.csproj">
       <Project>{C4EB941D-2B50-A9ED-0FA2-84EB6AC7AC12}</Project>

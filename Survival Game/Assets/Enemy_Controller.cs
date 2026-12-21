@@ -39,8 +39,9 @@ public class Enemy_Controller : MonoBehaviour
     {
         Zombie = gameObject.GetComponent<NavMeshAgent>();
         zombieState = ZombieState.Patrolling;
-
+        
         Idletime = Random.Range(3, 6);
+        InvokeRepeating(nameof(All), 0,.2f);
         
     }
 
@@ -50,7 +51,7 @@ public class Enemy_Controller : MonoBehaviour
         
 
 zombieStates();
-        All();
+        
     }
     
 

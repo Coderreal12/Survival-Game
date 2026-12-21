@@ -7,11 +7,12 @@ public class Health : MonoBehaviour
     
     private void Update()
     {
-        Debug.Log(PlayerHealth);
+       
     }
     public void Attack(float Deduction)
     {
         PlayerHealth -= Deduction;
     }
 
+    public float ShowHealth() => PlayerHealth;
 }

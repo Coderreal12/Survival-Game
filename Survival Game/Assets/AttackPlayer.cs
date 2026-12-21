@@ -9,6 +9,11 @@ public class AttackPlayer : MonoBehaviour
     [SerializeField] private Vector3 halfExtents;
     [SerializeField] private float maxDis;
 
+    [Header("Attack Box cast Varibales")]
+    [SerializeField] private Transform handBoxCenter;
+    [SerializeField] private Vector3 handHalfExtents;
+
+
     [Header("Attacking variables")]
     [SerializeField] private float attackCooldown;
     [SerializeField] private float attackDamage;
@@ -16,6 +21,8 @@ public class AttackPlayer : MonoBehaviour
     private Health PlayerHealth;
     private GameObject player;
     public bool attckAnim;
+
+    [SerializeField] private LayerMask hitLayers;
     void Start()
     {
         
@@ -53,18 +60,28 @@ public class AttackPlayer : MonoBehaviour
     public bool checkAttack() => player is null? false : true;
     private void AttackCooldown()
     {
+        //this first check is to see if it should play the animation, to hit it.
        if (time >= attackCooldown && PlayerHealth is not null)
         {
+
             attckAnim = true;
-            Attack();
             time = 0;
+
+            Attack();
+            
         } 
 
     }
 
     private void Attack()
     {
-        PlayerHealth.Attack(attackDamage);
+        //If the hand Actually TOUCHES the player THEN Remove HP from the player. 
+        if (Physics.CheckBox(handBoxCenter.position, handHalfExtents, handBoxCenter.rotation, LayerMask.GetMask("Player")))
+        {
+            PlayerHealth.Attack(attackDamage);
+            
+        }
+        
     }
 
     private void OnDrawGizmos()
@@ -72,7 +89,7 @@ public class AttackPlayer : MonoBehaviour
 
         Gizmos.color = Color.red;
         Gizmos.DrawCube(boxCenter.position, halfExtents);
-
+        Gizmos.DrawCube(handBoxCenter.position, handHalfExtents);
     }
 
 
