@@ -6,6 +6,36 @@ Extract Folder
 <img width="370" height="284" alt="image" src="https://github.com/user-attachments/assets/65db9b25-f29e-47d5-bca6-dfb50369f0da" />
 open Extracted folder and double click the SurvivalGame.exe File
 <img width="470" height="711" alt="image" src="https://github.com/user-attachments/assets/43317acd-a4c4-4f4e-a313-12a1943107da" />
+
+Week 3: 
+A little bit of learning a mostly just optimizing code.
+
+This week to summarize: It was a week where I added a few more features but mostly worked on optimziations for the game.\
+
+These topics include
+- Refining My navmesh system
+- Made working ragdolls
+- REworked the Animations
+First the Navmesh system:
+
+My current Navmesh system was pretty wonky. It was wierd because it worked on a bases of the Update which is
+1. Bad for the preformance
+2. Checks to fast.
+
+First preformance Wise it wasnt good becasue with 50+ zombies it would do 2000+ Detections every SECOND!
+And for it going to fast was a problem becasue if it didnt work, even for one frame, them it would ruin the entire point of the system. 
+
+I fixed the second one first, after a LONG time of narrowing down and debugging the problem I settled on a desgin that the enemy has to have a timer and after that set peroid it will go into its patrolling state.
+For the preformance I did had to use AI for this one, however It wasnt that big, I know theres a way to call a function outside of the update or the fixed update loop  to make it run a set perioid of time. However I didnt know what name it was called. (For exmample IO wanted to run the ray cast system every .4 seconds instead of 50 times a second) and all it did was give me the function.
+
+Next for the working Ragdolls,
+
+The ragdoll system is NOW my favorite system I made. Ragdolls are SO cool it makes the game WAY More immersive and much more fun. It works by having a raycast (Which I later changed into a box Cast) detect if it hit one of the colliders if it did then turn all the other scripts off, what was even more amazing was that it does that so fast that the bullet actually INTERACTS with the Zombie and makes it look like it got shot!
+
+And finally, for the animations, I just had to rework some aspects because of the reworked navmesh system (Since it relies on the Navmesh system)
+
+Today was overall a MEH week, mostly because it was finals week and I had absolutely NO time.
+
 Week 2:
 Less Learning but more sharpening my skills this week.
 This week I made/Learned.
