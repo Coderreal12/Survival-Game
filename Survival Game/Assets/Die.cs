@@ -12,8 +12,8 @@ public class Die : MonoBehaviour
     public Rigidbody joint;
     [SerializeField] private Rigidbody[] Colliders;
     [SerializeField] private Vector3 BulletForce;
-    
-    
+    [SerializeField] private float Mass;
+
     //To do; create a box cast.get the hit point of where the nearest box cast hit.  If the distance is too high then dont add the force;
 
 
@@ -26,10 +26,11 @@ public class Die : MonoBehaviour
 
         foreach(Rigidbody col in Colliders)
         {
+            col.mass = Mass;
             col.isKinematic = false;
         }
 
-        joint.AddForce(BulletForce);
+        
     }
 
     // Update is called once per frame

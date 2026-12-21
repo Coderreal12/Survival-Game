@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.AI;
 public class Kill_Zombie : MonoBehaviour
@@ -16,9 +17,9 @@ public class Kill_Zombie : MonoBehaviour
     private Shoot_Weapon weaponShoot;
 
     [Header("Raycast variables")]
-    [SerializeField] private float MaxDistance;
+    [SerializeField] private Vector3 HalfExtents;
     public List<GameObject> bullets = new List<GameObject>();
-   
+    [SerializeField] private float minBulletSpeed;
     
     // TODO: Make a Script that Gets the foward of the bullet, Makes a raycast from that foward, And then detect if it hit that target, if it did get that game object and then add a force to its rigidbody after setting the animator to 0 aswell as the angent and the controller. 
     void Start()
@@ -47,11 +48,12 @@ public class Kill_Zombie : MonoBehaviour
    
 foreach (GameObject Bullet in bullets)
         {
+                //Makes A ray that is from the Bullet To the bullets Foward
+               
+                RaycastHit TempHit = Makeraycast(Bullet);
+                //if (TempHit.collider != null) Debug.Log(TempHit.collider);
+                killZombie(TempHit,Bullet.GetComponent<Rigidbody>());
                 
-                Ray ray = Makeray(Bullet);
-                RaycastHit TempHit = Makeraycast(ray);
-                killZombie(TempHit);
-                Debug.DrawRay(ray.origin, ray.direction * MaxDistance, Color.red);
         }
     }
 
@@ -59,24 +61,36 @@ foreach (GameObject Bullet in bullets)
     private Ray Makeray(GameObject Bullet) => new Ray(Bullet.transform.position, Bullet.transform.forward);
 
     
-    private RaycastHit Makeraycast(Ray ray)
+    private RaycastHit Makeraycast(GameObject Bullet)
     {
         RaycastHit TempHit;
-        Physics.Raycast(ray, out TempHit, MaxDistance);
+        Physics.BoxCast(Bullet.transform.position, HalfExtents, Bullet.transform.forward, out TempHit, Bullet.transform.rotation);
         return TempHit;
     }
-    private void killZombie(RaycastHit TempHit)
+    private void killZombie(RaycastHit TempHit, Rigidbody Bullet)
     {
-if (TempHit.collider != null && TempHit.collider.CompareTag("EditorOnly"))
-            {
-                
+        //Debug.Log(Bullet.linearVelocity.magnitude);
+if (TempHit.collider != null && TempHit.collider.CompareTag("EditorOnly") && Bullet.linearVelocity.magnitude >= minBulletSpeed)
+        {
+            
+            TempHit.collider.GetComponentInParent<Die>().joint = TempHit.collider.GetComponent<Rigidbody>();
+            TempHit.collider.GetComponentInParent<Die>().enabled = true;
+
             }
     }
 
-    
 
 
 
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        foreach (GameObject Bullet in bullets)
+        {
+            Gizmos.DrawCube(Bullet.transform.position, HalfExtents); 
+        }
+       
+    }
 
 
 }

@@ -2,7 +2,7 @@
 
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.Splines;
+
 
 public class Enemy_Controller : MonoBehaviour
 {
@@ -21,15 +21,16 @@ public class Enemy_Controller : MonoBehaviour
     private RaycastHit hit;
     public NavMeshAgent Zombie;
 
-
+    [SerializeField] private float BufferTimeMax;
     private float time;
     float Idletime;
-
+    private Ray ray;
+    bool idle;
+    private float StateSwitchBuffer;
     public enum ZombieState
     {
         Chasing,
         Patrolling,
-        Idle,
     }
     public ZombieState zombieState;
 
@@ -37,10 +38,10 @@ public class Enemy_Controller : MonoBehaviour
     private void Start()
     {
         Zombie = gameObject.GetComponent<NavMeshAgent>();
-        zombieState = ZombieState.Idle;
+        zombieState = ZombieState.Patrolling;
 
         Idletime = Random.Range(3, 6);
-
+        InvokeRepeating(nameof(All), 0f, 0.3f);
     }
 
    
@@ -49,77 +50,82 @@ public class Enemy_Controller : MonoBehaviour
         
 
 zombieStates();
-        CheckVision();
+    }
+    
 
-
+    private void All()
+    {
+CheckVision();
        
-       
-
-        
-       
-
-
+        StateSwitchBuffer = Mathf.Clamp(StateSwitchBuffer, 0, BufferTimeMax);
+        if (StateSwitchBuffer >= BufferTimeMax)
+        {
+            zombieState = ZombieState.Patrolling;
+        }
 
     }
     //Set the sight eual anles to look and then add the ones.
     private bool findPlayer(Transform Sight)
     {
         //If the raycast is not hitting something then make its distance... If it IS touching something make the raycast length the size of the orgin to the hit point.
-        var ray = new Ray(Sight.position, Sight.forward);
 
+        //Makes a Ray.
+
+        //Makes direction from ray to player
+        var dir = Player.position - Sight.position;
+            //Makes the ray either equal the foward or the Player.
+         ray = zombieState == ZombieState.Patrolling? new Ray(Sight.position, Sight.forward): new Ray(Sight.position,dir);
+
+        //Gets the distance;
          Physics.Raycast(ray, out hit, MaxSight);
-        var Actsight = hit.collider != null ? Vector3.Distance(Sight.position, hit.point) : MaxSight;
 
+        if (hit.collider != null)
+        {
+        //Makes a temporary Float that gets the distance.
+        var Actsight = Vector3.Distance(Sight.position, hit.point);
 
+        //Draws a ray (For debugging pourposes)
         Debug.DrawRay(ray.origin, ray.direction * Actsight, Color.blue);
 
         
-        
+        //Returns a Raycasts for if it hits the player.
         return Physics.Raycast(ray, Actsight,LayerMask.GetMask("Player"));
+        }
+        
+        return false;
         
     }
 
     private void CheckVision()
     {
         //For each Sight variables Make the player findPLayer.
- foreach (Transform sight in Sight)
+        foreach (Transform sight in Sight)
         {
-            var touching = false;
-             if (findPlayer(sight))
+            
+            //If the raycast sense the player then Make the Zombie Chase The player 
+            if (findPlayer(sight)) 
             {
                 zombieState = ZombieState.Chasing;
-                touching = true;
+                StateSwitchBuffer = 0;
             }
-
-            else if (!touching && zombieState == ZombieState.Chasing)
+            else
             {
-                zombieState = ZombieState.Idle;
-                
+                StateSwitchBuffer+= Time.deltaTime;
             }
+            
+                //If it does not sense the player then set it to patrolling.
 
                 if (zombieState == ZombieState.Chasing) break;  
-               
         }
- 
 
 
-
-
-    }
-
-
-    private void chasePlayer()
-    {
-        time = 0;
-        Idletime = Random.Range(3, 6);
-
-
-        zombieBody.LookAt(Player.position);
-        zombieBody.eulerAngles = new Vector3(0, zombieBody.eulerAngles.y, 0);
-        Zombie.SetDestination(Player.position);
+        
 
 
     }
+
+
+    
 
     private void zombieStates()
     {
@@ -128,12 +134,9 @@ zombieStates();
             case ZombieState.Chasing:
                 chasePlayer();
                 break;
-            case ZombieState.Idle:
-                Idle();
-                break;
+
             case ZombieState.Patrolling:
                 Patroll();
-                
                 break;
 
         }
@@ -141,26 +144,32 @@ zombieStates();
        
     }
     
-private void Idle()
-{
+
+private void chasePlayer()
+    {
+
+        Zombie.SetDestination(Player.position);
         
-        time += Time.deltaTime;
-       
-        if (time >= Idletime)
-        {
-            zombieState = ZombieState.Patrolling;
-            
-        }
+    }
 
-       
 
-}
 
 private void Patroll()
     {
-        Zombie.SetDestination(GetPOS());
+        
+        time += Time.deltaTime;
+        idle = true;
+        if (time >= Idletime)
+        {
+            Idletime = Random.Range(3, 6);
+            Zombie.SetDestination(GetPOS());
         time = 0;
-        zombieState = ZombieState.Idle;
+            idle = false;
+        }
+
+
+        //If this doesnt work then when it is at its point mainual stop it.
+        Debug.Log(Zombie.hasPath);
         
     }
 

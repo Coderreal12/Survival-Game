@@ -80,7 +80,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 149659136014125321}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 198d6fe587c3669429c14865ea08acc4, type: 3}
   m_Name: 
@@ -88,8 +88,21 @@ MonoBehaviour:
   Animator: {fileID: 6780645981402776744}
   zombieAgent: {fileID: 4252618249951717613}
   Controller: {fileID: 2880757406046030495}
+  zombieAnimator: {fileID: 8723827655137384162}
   joint: {fileID: 3166385833751484247}
-  testForce: {x: 0, y: 0, z: 0}
+  Colliders:
+  - {fileID: 8702535080639809035}
+  - {fileID: 5250889673165798131}
+  - {fileID: 3912693346583204776}
+  - {fileID: 9190143238541501729}
+  - {fileID: 5144761853922530639}
+  - {fileID: 7790666847981861890}
+  - {fileID: 3166385833751484247}
+  - {fileID: 1416248963156921489}
+  - {fileID: 5677272891802358107}
+  - {fileID: 5781854446354451702}
+  BulletForce: {x: 0, y: 0, z: 0}
+  Mass: 5
 --- !u!1 &211574385831329970
 GameObject:
   m_ObjectHideFlags: 0
@@ -391,7 +404,7 @@ GameObject:
   - component: {fileID: 2817487831338452954}
   m_Layer: 0
   m_Name: mixamorig:LeftForeArm
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -431,7 +444,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.7831437
+  m_Radius: 0.46
   m_Height: 3.9157186
   m_Direction: 1
   m_Center: {x: 0, y: 1.9578593, z: 0}
@@ -522,7 +535,7 @@ GameObject:
   - component: {fileID: 2489330989911765715}
   m_Layer: 0
   m_Name: mixamorig:LeftLeg
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -962,7 +975,7 @@ GameObject:
   - component: {fileID: 6712957423990867237}
   m_Layer: 0
   m_Name: mixamorig:RightUpLeg
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1311,21 +1324,21 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3734484629878389730}
-  m_Enabled: 0
+  m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.99
   m_Speed: 3
-  m_Acceleration: 8
+  m_Acceleration: 32
   avoidancePriority: 50
   m_AngularSpeed: 120
-  m_StoppingDistance: 0
+  m_StoppingDistance: 1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
   m_Height: 12.14
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
+  m_ObstacleAvoidanceType: 1
 --- !u!114 &2880757406046030495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1333,13 +1346,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3734484629878389730}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a812caf2ff7a32a49b0c9bbad73e11ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
   Player: {fileID: 0}
-  zombieBody: {fileID: 1620462245250569943}
+  zombieBody: {fileID: 5388357661586703072}
   Sight:
   - {fileID: 2646519934243546094}
   - {fileID: 4663488280888679565}
@@ -1348,9 +1361,10 @@ MonoBehaviour:
   - {fileID: 7998947638134585308}
   - {fileID: 8763677716118787659}
   - {fileID: 7055687232045527647}
-  sightsParent: {fileID: 5388357661586703072}
+  sightsParent: {fileID: 6683412739321032667}
   MaxSight: 20
   Zombie: {fileID: 4252618249951717613}
+  BufferTimeMax: 0.05
   zombieState: 0
 --- !u!54 &420461765837787752
 Rigidbody:
@@ -1368,7 +1382,7 @@ Rigidbody:
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967295
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1378,7 +1392,7 @@ Rigidbody:
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!1 &3767536847864261726
 GameObject:
   m_ObjectHideFlags: 0
@@ -1552,7 +1566,7 @@ GameObject:
   - component: {fileID: 6439116499318586486}
   m_Layer: 0
   m_Name: mixamorig:RightForeArm
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1592,7 +1606,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.76251155
+  m_Radius: 0.46
   m_Height: 3.8125577
   m_Direction: 1
   m_Center: {x: 0, y: 1.9062788, z: 0}
@@ -1873,7 +1887,7 @@ GameObject:
   - component: {fileID: 1437804017298601043}
   m_Layer: 0
   m_Name: mixamorig:Spine
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2128,7 +2142,7 @@ GameObject:
   - component: {fileID: 6690288945824353268}
   m_Layer: 0
   m_Name: mixamorig:LeftUpLeg
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2259,7 +2273,7 @@ GameObject:
   - component: {fileID: 6119889012073649922}
   m_Layer: 0
   m_Name: mixamorig:LeftArm
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2487,7 +2501,7 @@ GameObject:
   - component: {fileID: 9006830029654318351}
   m_Layer: 0
   m_Name: mixamorig:Head
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2709,7 +2723,7 @@ GameObject:
   - component: {fileID: 1261283095877060425}
   m_Layer: 0
   m_Name: mixamorig:RightLeg
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2840,7 +2854,7 @@ GameObject:
   - component: {fileID: 4026908586945783473}
   m_Layer: 0
   m_Name: mixamorig:RightArm
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

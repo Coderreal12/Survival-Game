@@ -20,10 +20,10 @@ public class EnemyAnimator : MonoBehaviour
 
     private void Update()
     {
-
+       
         Chasing = Enum.zombieState == Enemy_Controller.ZombieState.Chasing ? true : false;
-        Patroling = Enum.Zombie.hasPath? true : false;
-        Idle = Enum.zombieState == Enemy_Controller.ZombieState.Idle && !Enum.Zombie.hasPath ? true : false;
+        Patroling = Enum.zombieState == Enemy_Controller.ZombieState.Patrolling && !Idle ? true : false;
+        Idle = Enum.zombieState == Enemy_Controller.ZombieState.Patrolling && !Enum.Zombie.hasPath ? true : false;
 
         zombieAnimator.SetBool("Idle", Idle);
         zombieAnimator.SetBool("Chasing", Chasing);
