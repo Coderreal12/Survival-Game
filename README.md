@@ -15,7 +15,7 @@ This week to summarize: It was a week where I added a few more features but most
 These topics include
 - Refining My navmesh system
 - Made working ragdolls
-
+- REworked the Animations
 First the Navmesh system:
 
 My current Navmesh system was pretty wonky. It was wierd because it worked on a bases of the Update which is
@@ -30,8 +30,11 @@ For the preformance I did had to use AI for this one, however It wasnt that big,
 
 Next for the working Ragdolls,
 
-The ragdoll system is NOW my favorite system I made. Ragdolls are SO cool it makes the game WAY
+The ragdoll system is NOW my favorite system I made. Ragdolls are SO cool it makes the game WAY More immersive and much more fun. It works by having a raycast (Which I later changed into a box Cast) detect if it hit one of the colliders if it did then turn all the other scripts off, what was even more amazing was that it does that so fast that the bullet actually INTERACTS with the Zombie and makes it look like it got shot!
 
+And finally, for the animations, I just had to rework some aspects because of the reworked navmesh system (Since it relies on the Navmesh system)
+
+Today was overall a MEH week, mostly because it was finals week and I had absolutely NO time.
 
 Week 2:
 Less Learning but more sharpening my skills this week.
