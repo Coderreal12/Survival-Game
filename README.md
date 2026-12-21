@@ -6,8 +6,40 @@ Extract Folder
 <img width="370" height="284" alt="image" src="https://github.com/user-attachments/assets/65db9b25-f29e-47d5-bca6-dfb50369f0da" />
 open Extracted folder and double click the SurvivalGame.exe File
 <img width="470" height="711" alt="image" src="https://github.com/user-attachments/assets/43317acd-a4c4-4f4e-a313-12a1943107da" />
+Week 2:
+Less Learning but more sharpening my skills this week.
+This week I made/Learned.
+
+A state machine for Enemy AI
+
+Using Navmesh to make an AI
+
+Make A working Gun
+
+A working Graphics Menu.
 
 
+First My pride and joy is my state machine for the enemy AI. IT has 3 states: Patrol, Idle, and Chasing. Each one has its separarte features
+First the Patroll. It works by having it alterntate through the idle and the patroll, First It Bevcomes idle, Sets a random time between 3 and 6 seconds; once that time is up, it moves onto patrol. This then sets a destination and moves back onto Idle.
+However the animation Works by checking if the navmesh (More info On that soon) Has a destination NOT the actual state which I made and found very interesting. 
+
+Next We have my favorite feature EVER programmed and that is a visual system. I like it the most because I designed it myself and it was VERY scalable. I first started out with a single raycast that looks foward to detect the player however this raises 2 issues
+1. It will look at the player through walls.
+2. It wont LOOK at the player.
+   For Problem 1. I made TWO raycasts Shoot out, first one uses the normal vision length to detect any walls. If it does, then get the hit. point and the raycast's starting point, find the distance and make the raycast THAT DISTANCE. Which is AWESOME because not only does it look professional when looking at it from the Debug.drawRay, but it also Creates a fully working vision system. Thats not even the best part. But by making some variables in the function temporary, it allows me to be able to make MULTIPLE raycasts, and with a simple for each loop I have a system that simultaneously checks for a wall, adjusts the Length of the raycast and Controll the Zombie from ONE function.
+   And then for the Look at the player problem all I had to do was parent it to the zombie armiture since the navmesh got me covered (Navmesh is THE GOAT).
+
+   After that I Made an actual Working gun. While at first I thought I could just add a force to a bullet and then spawn it at the gun point I was SO wrong. This is becasue The Bullets Trajectory changes with distance. So instead I set out a raycast if it does not detect anything the bullt just does the normal
+   add force (Its not like it was going to hit anything anyway) But if it DOES hit something then you find the Direction from the bulllet to the Hit.Point which is basically Hit.point - Gun.position. and then add a force in THAT direction and it WORKS!
+   I also use Scriptable Objects so when I get to making more guns I just have to change the varibles like damage and Bullet speed.
+
+   Next I made a working Menu for the graphics. While I made this kinda to dip my toes into the world of postprocessing It does work really well. In the menu it pauses the game and then you can adjust either the chromatic abbaration or the lense distortion and you can return.
+
+   And lastly I learned how to use navmesh. While I have been avoiding it for a while it turns out that it wasnt that hard to learn. All you have to do is paint the surface and then make the agent the zombie and then do some coding and your done! Above explains how I incorporated it but its was very cool!
+
+   That's about it, However somethings I didnt mention was just how optimized and clean my code is, that is why I was able to learn many things, it is becasue My code is so much better than before that now I just add to either add a new enum and it works.
+
+   Anyways I will be working on it for week 3 too so stay tuned!
 
 Week 1:
 
