@@ -20,7 +20,7 @@ AnimatorStateMachine:
     m_Position: {x: 440, y: 480, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -3976522984022569058}
-    m_Position: {x: 140, y: 750, z: 0}
+    m_Position: {x: 150, y: 760, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions: []
   m_EntryTransitions: []
@@ -195,7 +195,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Attack
-  m_Speed: 1
+  m_Speed: 3
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 983431720889846409}
@@ -346,9 +346,9 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0.25
+  m_TransitionDuration: 0.7446842
   m_TransitionOffset: 0
-  m_ExitTime: 0.8788217
+  m_ExitTime: 0.6091508
   m_HasExitTime: 1
   m_HasFixedDuration: 1
   m_InterruptionSource: 0

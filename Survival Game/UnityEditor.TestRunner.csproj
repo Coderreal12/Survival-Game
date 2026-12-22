@@ -236,8 +236,8 @@
     <Compile Include="Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEditor.TestRunner\TestRun\Tasks\BuildActionTaskBase.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEditor.TestRunner\CommandLineTest\TestState.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEditor.TestRunner\TestRun\Tasks\PreparePlayModeRunTask.cs" />
-    <Compile Include="Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEditor.TestRunner\TestRun\Tasks\CleanupVerificationTask.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEditor.TestRunner\UnityTestProtocol\Messages\PlayerSystemInfoMessage.cs" />
+    <Compile Include="Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEditor.TestRunner\TestRun\Tasks\CleanupVerificationTask.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEditor.TestRunner\TestRun\Data\TaskMode.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEditor.TestRunner\TestRun\TestJobRunner.cs" />
     <Compile Include="Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEditor.TestRunner\GUI\TestAssets\IFolderPathTestCompilationContextProvider.cs" />

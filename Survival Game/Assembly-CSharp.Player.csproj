@@ -66,51 +66,53 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextEventHandler.cs" />
-    <Compile Include="Assets\Shoot_Weapon.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\AdjustGraphics.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\EnvMapAnimator.cs" />
-    <Compile Include="Assets\ShowHealth.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_A.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\Health.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\CameraScript.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\Follow_Player.cs" />
-    <Compile Include="Assets\PickUpScript.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark02.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\ShowHealth.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\Die.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\Enemy_Controller.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_ExampleScript_01.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMPro_InstructionOverlay.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeB.cs" />
-    <Compile Include="Assets\OpenCanvas.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\Timescale.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\EnemyAnimator.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\Object_Data.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexJitter.cs" />
-    <Compile Include="Assets\Timescale.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\AttackPlayer.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\Kill_Zombie.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\LookAround.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_UiFrameRateCounter.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexZoom.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_B.cs" />
-    <Compile Include="Assets\Enemy_Controller.cs" />
-    <Compile Include="Assets\AdjustGraphics.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SkewTextExample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\WarpTextExample.cs" />
-    <Compile Include="Assets\Kill_Zombie.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ShaderPropAnimator.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\DialougeScripts\DialogeScrips.cs" />
     <Compile Include="Assets\Weapons\WeaponScript.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextInfoDebugTool.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs" />
-    <Compile Include="Assets\controllAnimations.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01_UGUI.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SimpleScript.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark04.cs" />
-    <Compile Include="Assets\Health.cs" />
+    <Compile Include="Assets\PickUpObjects.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ChatController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_DigitValidator.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_FrameRateCounter.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshSpawner.cs" />
-    <Compile Include="Assets\Object_Data.cs" />
-    <Compile Include="Assets\EnemyAnimator.cs" />
+    <Compile Include="Assets\DialougeTrigger.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\controllAnimations.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\Move_Script.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\Collsiion.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\CameraController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
-    <Compile Include="Assets\pushBack.cs" />
-    <Compile Include="Assets\Die.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\pushBack.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexColorCycler.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ObjectSpin.cs" />
@@ -118,8 +120,11 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextConsoleSimulator.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TeleType.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextEventCheck.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\Shoot_Weapon.cs" />
+    <Compile Include="Assets\DialougeManagerr.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshProFloatingText.cs" />
-    <Compile Include="Assets\AttackPlayer.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\OpenCanvas.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\PickUpScript.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
@@ -490,10 +495,6 @@
     </Reference>
     <Reference Include="nunit.framework">
       <HintPath>Library\PackageCache\com.unity.ext.nunit@44f7d31723bd\net472\unity-custom\nunit.framework.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.VisualScripting.Antlr3.Runtime">
-      <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Newtonsoft.Json">
@@ -1054,10 +1055,6 @@
       <Project>{10D0D4AF-9C76-B01C-0F68-D2D8F9A18F73}</Project>
       <Name>Unity.RenderPipelines.Core.Runtime.Shared.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.Core.Player.csproj">
-      <Project>{45F6A844-6E2B-C59B-3E08-BCA29D8FA6E9}</Project>
-      <Name>Unity.VisualScripting.Core.Player</Name>
-    </ProjectReference>
     <ProjectReference Include="RealtimeCSG.Runtime.Player.csproj">
       <Project>{FEEDB1AC-EE67-7F61-66E5-27B7C58EAF74}</Project>
       <Name>RealtimeCSG.Runtime.Player</Name>
@@ -1077,10 +1074,6 @@
     <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.Player.csproj">
       <Project>{7A000FF2-AF40-C949-B513-04BBB381C9F4}</Project>
       <Name>Unity.RenderPipelines.Core.Runtime.Player</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.Flow.Player.csproj">
-      <Project>{97A77B6B-4D2C-4225-A9E5-B12BBD05FDCF}</Project>
-      <Name>Unity.VisualScripting.Flow.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.Player.csproj">
       <Project>{8326C868-E5AE-D8C9-B2B6-8F522BAF6642}</Project>
@@ -1129,10 +1122,6 @@
     <ProjectReference Include="Unity.InternalAPIEngineBridge.004.Player.csproj">
       <Project>{CE1BA528-4E8F-9F3C-107D-0CC90990E414}</Project>
       <Name>Unity.InternalAPIEngineBridge.004.Player</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.State.Player.csproj">
-      <Project>{BC3E2773-04E6-99B3-7688-FAC5F8353AAD}</Project>
-      <Name>Unity.VisualScripting.State.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared.Player.csproj">
       <Project>{B3A0908A-056A-405E-FAA1-960E367CFC99}</Project>

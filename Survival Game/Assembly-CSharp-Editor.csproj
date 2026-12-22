@@ -1461,13 +1461,13 @@
       <Project>{6C765C4D-1C7A-1D82-5821-1DD85D8BB984}</Project>
       <Name>Unity.InternalAPIEngineBridge.RenderPipelines.Core.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.PlasticSCM.Editor.csproj">
-      <Project>{432F5633-B45C-6FD6-7190-261C1B1B6B39}</Project>
-      <Name>Unity.PlasticSCM.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.Searcher.Editor.csproj">
       <Project>{9C186ADE-E1D2-CBAC-58FA-94015707CDF8}</Project>
       <Name>Unity.Searcher.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.PlasticSCM.Editor.csproj">
+      <Project>{432F5633-B45C-6FD6-7190-261C1B1B6B39}</Project>
+      <Name>Unity.PlasticSCM.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Burst.Editor.csproj">
       <Project>{12CD087A-0026-5B62-36C0-4CC485460AD5}</Project>

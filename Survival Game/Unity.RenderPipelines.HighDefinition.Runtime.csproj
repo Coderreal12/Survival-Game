@@ -90,8 +90,8 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Debug\HDVolumeDebugSettings.deprecated.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\RenderPipeline\HDRenderPipelineResources.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\Light\HDAdditionalLightData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\ProbeVolume\ProbeVolumeLighting.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\PostProcessing\Components\LensDistortion.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\ProbeVolume\ProbeVolumeLighting.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\RenderPipeline\Raytracing\HDRenderPipeline.RaytracingRecursiveRenderer.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\RenderPipeline\HDRenderPipeline.Vrs.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\RenderPipeline\HDRenderPipeline.CloudBackground.cs" />
@@ -282,8 +282,8 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\GlobalIllumination.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Compositor\CompositionManager.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Scripting\GameObjectExtension.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\ScreenSpaceLighting\ShaderVariablesAmbientOcclusion.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\Reflection\ReflectionProbeTextureCache.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\ScreenSpaceLighting\ShaderVariablesAmbientOcclusion.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Material\Eye\Eye.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Settings\HDRenderPipelineRuntimeTextures.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\RenderPipeline\Raytracing\HDRenderPipeline.RaytracingIndirectDiffuse.cs" />
@@ -401,8 +401,8 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\DiffusionProfileList.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\RenderPipeline\RenderPass\AOV\AOVRequest.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\Reflection\HDAdditionalReflectionData.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\PostProcessing\Components\FilmGrain.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\HDRenderPipeline.ProbeHelpers.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\PostProcessing\Components\FilmGrain.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\RenderPipeline\Raytracing\HDRenderPipeline.RaytracingAmbientOcclusion.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\Shadow\AdditionalShadowData.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\RenderPipeline\Raytracing\HDRenderPipeline.RaytracingSubsurfaceScattering.cs" />
@@ -440,10 +440,10 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Utilities\CopyFilter.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\AtmosphericScattering\Fog.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Compositor\CompositionProfile.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Material\LTCAreaLight\Generated\LtcData.BRDF_Ward.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\RenderPipeline\GlobalLowResolutionTransparencySettings.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Water\WaterDecal\Legacy\WaterFoamGenerator.Migration.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\Reflection\Volume\InfluenceVolume.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Water\WaterDecal\Legacy\WaterFoamGenerator.Migration.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Material\LTCAreaLight\Generated\LtcData.BRDF_Ward.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\VolumetricClouds\HDRenderPipeline.VolumetricCloudsSky.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\Reflection\PlanarReflectionProbe.Migration.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Debug\NVIDIADebugView.cs" />
@@ -474,8 +474,8 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\RenderPipeline\HDRenderPipeline.VolumetricCloud.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\PostProcessing\Components\WhiteBalance.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\RenderPipeline\Settings\FrameSettings.Migration.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Core\Textures\Texture2DAtlasDynamic.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\VolumetricClouds\HDRenderPipeline.VolumetricClouds.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Core\Textures\Texture2DAtlasDynamic.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Sky\HDRISky\HDRISky.Migration.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Core\Utilities\GeometryUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\Shadow\HDRenderPipeline.ScreenSpaceShadowsPunctual.cs" />
@@ -1661,10 +1661,6 @@
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\TextMateSharp\TextMateSharpPlastic.Grammars.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Unity.VisualScripting.YamlDotNet">
-      <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Collections.LowLevel.ILSupport">
       <HintPath>Library\PackageCache\com.unity.collections@ec2c217e4cb2\Unity.Collections.LowLevel.ILSupport\Unity.Collections.LowLevel.ILSupport.dll</HintPath>
       <Private>False</Private>
@@ -1697,20 +1693,8 @@
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\log4netPlastic.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Unity.VisualScripting.IonicZip">
-      <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\Dependencies\DotNetZip\Unity.VisualScripting.IonicZip.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.VisualScripting.Antlr3.Runtime">
-      <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Newtonsoft.Json">
       <HintPath>Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64\Runtime\Newtonsoft.Json.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.VisualScripting.TextureAssets">
-      <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Editor\VisualScripting.Core\EditorAssetResources\Unity.VisualScripting.TextureAssets.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Mono.Cecil">

@@ -31,7 +31,7 @@ public class LookAround : MonoBehaviour
     [SerializeField] private float Senstivity;
     private float Y;
     private float X;
-    private bool isLocked;
+    private bool isLocked = true;
     private int Mode;
     [Header("Rotations")]
     [SerializeField] private Transform Player;
