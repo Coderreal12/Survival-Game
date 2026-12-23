@@ -107,7 +107,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "MOUSER",
+                    "name": "3rd / 1st Person",
                     "type": "Button",
                     "id": "ee787109-4930-4ce2-ba69-cbda60322303",
                     "expectedControlType": "",
@@ -505,7 +505,7 @@
                 {
                     "name": "",
                     "id": "36e52cba-0905-478e-a818-f4bfcb9f3b9a",
-                    "path": "<Keyboard>/c",
+                    "path": "<Keyboard>/leftCtrl",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
@@ -542,7 +542,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MOUSER",
+                    "action": "3rd / 1st Person",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -553,7 +553,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MOUSER",
+                    "action": "3rd / 1st Person",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

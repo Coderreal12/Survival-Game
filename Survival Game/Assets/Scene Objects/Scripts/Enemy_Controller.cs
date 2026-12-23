@@ -1,7 +1,10 @@
 
 
+
+
 using UnityEngine;
 using UnityEngine.AI;
+
 
 
 public class Enemy_Controller : MonoBehaviour
@@ -15,9 +18,14 @@ public class Enemy_Controller : MonoBehaviour
 
     //For looking: Right now I either want to have a parent that looks at it or I want to have each one save  their transfomrs at the start and add that offset to the look angle.
     [Header("RaycastVision Variables")]
-    [SerializeField] private Transform[] Sight;
+    [SerializeField] private Transform Sight;
     [SerializeField] private Transform sightsParent;
     [SerializeField] private float MaxSight;
+    [SerializeField] private Transform SphereCheck;
+    [SerializeField] private float Radius;
+    [SerializeField] private float LowerRadius;
+    [SerializeField] private LayerMask AllLayermasks;
+    [SerializeField] private Transform sightforangles;
     private RaycastHit hit;
     public NavMeshAgent Zombie;
 
@@ -48,8 +56,8 @@ public class Enemy_Controller : MonoBehaviour
    
     private void Update()
     {
-        
 
+        
 zombieStates();
         
     }
@@ -67,45 +75,45 @@ CheckVision();
 
     }
     //Set the sight eual anles to look and then add the ones.
-    private bool findPlayer(Transform Sight)
+    
+
+
+    private bool Checkray()
     {
-        //If the raycast is not hitting something then make its distance... If it IS touching something make the raycast length the size of the orgin to the hit point.
+        RaycastHit Hit;
+        //If you REALLY wnat to add multiplayer then figure out how to make spherecast out a hit.
+        var direction = Player.position - Sight.position;
+        var ray = new Ray(Sight.position, direction);
 
-        //Makes a Ray.
+        Physics.Raycast(ray, out Hit, MaxSight,AllLayermasks,QueryTriggerInteraction.Ignore);
+        var distance = Vector3.Distance(Sight.position, Hit.point);
 
-        //Makes direction from ray to player
-        var dir = Player.position - Sight.position;
-            //Makes the ray either equal the foward or the Player.
-         ray = zombieState == ZombieState.Patrolling? new Ray(Sight.position, Sight.forward): new Ray(Sight.position,dir);
+        //Debug.Log(distance);
 
-        //Gets the distance;
-         Physics.Raycast(ray, out hit, MaxSight);
+       // Debug.DrawRay(ray.origin, ray.direction * distance,Color.red);
 
-        if (hit.collider != null)
-        {
-        //Makes a temporary Float that gets the distance.
-        var Actsight = Vector3.Distance(Sight.position, hit.point);
-
-        //Draws a ray (For debugging pourposes)
-        Debug.DrawRay(ray.origin, ray.direction * Actsight, Color.blue);
-
-        
-        //Returns a Raycasts for if it hits the player.
-        return Physics.Raycast(ray, Actsight,LayerMask.GetMask("Player"));
-        }
-        
+        if ( Physics.Raycast(ray, distance, LayerMask.GetMask("Player")) || Physics.CheckSphere(Sight.position, LowerRadius, LayerMask.GetMask("Player")) && FindAngles()) return true;
         return false;
-        
     }
+
+    private bool FindAngles()
+    {
+        sightforangles.LookAt(Player.position);
+
+        if (sightforangles.eulerAngles.y >= 180f || sightforangles.eulerAngles.y <= 0f) return false;
+        return true;
+        
+    }    
 
     private void CheckVision()
     {
+        var Sphere = Physics.CheckSphere(SphereCheck.position, Radius, LayerMask.GetMask("Player"));
         //For each Sight variables Make the player findPLayer.
-        foreach (Transform sight in Sight)
-        {
+        
             
             //If the raycast sense the player then Make the Zombie Chase The player 
-            if (findPlayer(sight)) 
+
+            if (Sphere && Checkray()) 
             {
                 zombieState = ZombieState.Chasing;
                 StateSwitchBuffer = 0;
@@ -117,8 +125,8 @@ CheckVision();
             
                 //If it does not sense the player then set it to patrolling.
 
-                if (zombieState == ZombieState.Chasing) break;  
-        }
+                
+        
 
 
         
@@ -178,8 +186,12 @@ private void Patroll()
     }
 
     //Alternative make a game object parented to anotherobject and spin it aroun in a cirlce and set the foward distance and the eualar angles of the circle and make the 
-    private Vector3 GetPOS() => transform.position + new Vector3(Random.Range(-6, 6), 0, Random.Range(-6, 6)); 
-
+    private Vector3 GetPOS() => transform.position + new Vector3(Random.Range(-6, 6), 0, Random.Range(-6, 6));
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        
+    }
 }
 
 

@@ -82,6 +82,7 @@
     <Compile Include="Assets\Scene Objects\Scripts\Timescale.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\EnemyAnimator.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\Object_Data.cs" />
+    <Compile Include="Assets\Scene Objects\Weapons\WeaponScript.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexJitter.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\AttackPlayer.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\Kill_Zombie.cs" />
@@ -93,7 +94,6 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\WarpTextExample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ShaderPropAnimator.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\DialougeScripts\DialogeScrips.cs" />
-    <Compile Include="Assets\Weapons\WeaponScript.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextInfoDebugTool.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01_UGUI.cs" />
@@ -112,6 +112,7 @@
     <Compile Include="Assets\Scene Objects\Scripts\Collsiion.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\CameraController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
+    <Compile Include="Assets\CheckPushed.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\pushBack.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexColorCycler.cs" />

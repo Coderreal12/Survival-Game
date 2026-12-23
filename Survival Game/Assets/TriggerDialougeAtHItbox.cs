@@ -8,13 +8,19 @@ public class TriggerDialougeAtHItbox : MonoBehaviour
     bool ready;
     private void OnTriggerEnter(Collider other)
     {
-        
+
         if (!ready)
         {
-Manager.Sentences.Clear();
-        if (other.CompareTag("Player")) Manager.StartDialouge(DiaoulgeInfo);
+            Manager.Sentences.Clear();
         }
-        ready = true;
+
+        if (other.CompareTag("Player"))
+        {
+            Manager.StartDialouge(DiaoulgeInfo);
+            ready = true;
+        }
+    
+        
     }
 
     private void Update()

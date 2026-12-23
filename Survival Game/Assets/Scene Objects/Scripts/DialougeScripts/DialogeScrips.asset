@@ -16,6 +16,4 @@ MonoBehaviour:
   DialougeSentences:
   - Hey you, Click 'o' to advance the text
   - Move With WASD
-  - Pickup The gun By clicking E
-  - 'Shoot the Zombie With left Click '
-  - 'Walk down the corridor '
+  - Be Carefull Walking...

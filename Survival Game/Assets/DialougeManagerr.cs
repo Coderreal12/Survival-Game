@@ -5,6 +5,7 @@ public class DialougeManagerr : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI Text;
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Serialization", "UAC1009:Unsupported collection type for serialization", Justification = "<Pending>")]
     public Queue Sentences = new Queue();
     public DialogeScrips show;
     // Start is called once before the first execution of Update after the MonoBehaviour is created

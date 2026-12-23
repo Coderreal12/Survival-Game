@@ -91,8 +91,8 @@ public class AttackPlayer : MonoBehaviour
     {
 
         Gizmos.color = Color.red;
-        Gizmos.DrawCube(boxCenter.position, halfExtents);
-        Gizmos.DrawSphere(handBoxCenter.position, Radius);
+        //Gizmos.DrawCube(boxCenter.position, halfExtents);
+        //Gizmos.DrawSphere(handBoxCenter.position, Radius);
     }
 
 

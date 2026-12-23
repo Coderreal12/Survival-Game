@@ -9,9 +9,10 @@ public class Move_Script : MonoBehaviour
     [Header("Input Variables")]
     [SerializeField] private InputActionReference Movement;
     [SerializeField] private InputActionReference Sprinting;
+    [SerializeField] private InputActionReference Crouching;
     private Vector2 MovingInput;
     private bool isSprinting;
-
+    bool isCrouching;
     [Header("Movement Variables")]
     [SerializeField] float speed;
     private Rigidbody Rigid;
@@ -44,7 +45,7 @@ public class Move_Script : MonoBehaviour
         Walking,
         sprinting,
         Falling,
-
+        Sliding,
 
     }
 
@@ -77,6 +78,7 @@ public class Move_Script : MonoBehaviour
         //Setting Movement Input
         MovingInput = Movement.action.ReadValue<Vector2>();
         isSprinting = Sprinting.action.IsPressed();
+
     }
 
     private void SetGrounded()
@@ -91,10 +93,16 @@ public class Move_Script : MonoBehaviour
     {
         //Setting The player State
         var Moving = new Vector2(0, 0);
+        //If the player's input is not zero.  //He is walking : yes               // He is idle : no
         Playerstates = MovingInput != Moving? PlayerMovementStates.Walking : PlayerMovementStates.Idle;
-        Playerstates = isSprinting && Playerstates is PlayerMovementStates.Walking ? PlayerMovementStates.sprinting : Playerstates;
-        Playerstates = !Grounded ? Playerstates = PlayerMovementStates.Falling : Playerstates;
 
+        //If the player is sprinting and the player is walking                          
+        Playerstates = isSprinting && Playerstates is PlayerMovementStates.Walking ? PlayerMovementStates.sprinting : Playerstates;
+
+
+        //If the player is NOT grounded         // Make him Fall               //Contiune any Player state is was curently 
+        Playerstates = !Grounded? Playerstates = PlayerMovementStates.Falling : Playerstates;
+        
     }
 
     private void SetSpeed()
@@ -131,6 +139,23 @@ public class Move_Script : MonoBehaviour
     {
         
         
+        switch(Playerstates)
+        {
+            case PlayerMovementStates.Idle or PlayerMovementStates.Walking or PlayerMovementStates.sprinting:
+                Walk();
+                break;
+
+            case PlayerMovementStates.Falling:
+                Fall();
+                break;
+
+            case PlayerMovementStates.Sliding:
+                //Slide()
+                    break;
+                
+        }
+
+
         //If On the ground And Walking, Sprinting, or idling:
         if (Playerstates is not PlayerMovementStates.Falling)
         {

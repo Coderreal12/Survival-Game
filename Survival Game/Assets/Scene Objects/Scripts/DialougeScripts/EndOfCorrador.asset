@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogeScrips
   Name: 
   DialougeSentences:
-  - Keep Walking Until you see a Box
+  - Nice To see you survived
   - Click 'q' to hold Box
   - Place box on button
+  - ' '
