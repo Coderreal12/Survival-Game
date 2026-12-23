@@ -17,8 +17,11 @@ public class DialougeTrigger : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current.oKey.wasPressedThisFrame) Manager.DisplaySentences();
-        
+        if (Keyboard.current.oKey.wasPressedThisFrame)
+        {
+            Manager.DisplaySentences();
+        }
+        if (Manager.Sentences.Count == 0 || Manager.show != DialogeInfo) Destroy(this);
     }
 
    

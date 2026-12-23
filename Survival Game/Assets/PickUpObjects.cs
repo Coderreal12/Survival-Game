@@ -13,42 +13,64 @@ public class PickUpObjects : MonoBehaviour
     [Header("Holding Variables")]
     [SerializeField] private Transform Holding;
     [SerializeField] private InputActionReference Input;
-    
-    
+    [SerializeField] private float HoldingForce;
+    private Transform tempTransform; 
     private Rigidbody tempRigid;
     
     
 
     private enum canGrab
     {
+
         Holding,
-        Drop,
+        Checking,
     }
 
 
-   
+   canGrab GrabbingState;
 
-    // Update is called once per frame
+    private void Start()
+    {
+      GrabbingState = canGrab.Checking;  
+    }
     void Update()
     {
         
+        StatesManager();
+    }
+
+    private void StatesManager()
+    {
+        switch(GrabbingState)
+        {
+            case canGrab.Holding:
+               
+                WhileHolding();
+               break;
+            case canGrab.Checking:
+                CheckStates();
+                break;
+        }
+    }
+    private void CheckStates()
+    {
         if(SendRaycast()  && Input.action.WasPressedThisFrame())
         {
             GetTempValues();
-            SetRigidBodyToSpring();
+            GrabbingState = canGrab.Holding;
         }
-
     }
+
+
+
     private void GetTempValues()
     {
             
             tempRigid = Hit.collider.GetComponent<Rigidbody>();
+        tempTransform = Hit.collider.GetComponent<Transform>();
     }
 
-    private void SetRigidBodyToSpring()
-    {
-        
-    }
+  
 
 
     private bool SendRaycast()
@@ -57,6 +79,29 @@ public class PickUpObjects : MonoBehaviour
         Debug.DrawRay(ray.origin, ray.direction * MaxDistance, Color.red);
         return Physics.Raycast(ray,out Hit, MaxDistance, GrabbleObjects);
 
+    }
+
+    private void WhileHolding()
+    {
+        if (Input.action.WasPressedThisFrame())
+        {
+            SetEverythingNull();
+        }
+        else
+        {
+            var direction = Holding.position - tempTransform.position;
+            tempRigid.AddForce(direction * HoldingForce - tempRigid.linearVelocity * 15f);
+        }
+        
+        
+    }
+
+
+    private void SetEverythingNull()
+    {
+        tempRigid = null;
+        tempTransform = null;
+        GrabbingState = canGrab.Checking;
     }
 
 }
