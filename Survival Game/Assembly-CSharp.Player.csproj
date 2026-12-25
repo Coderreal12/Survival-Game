@@ -85,6 +85,7 @@
     <Compile Include="Assets\Scene Objects\Weapons\WeaponScript.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexJitter.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\AttackPlayer.cs" />
+    <Compile Include="Assets\NewBehaviourScript.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\Kill_Zombie.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\LookAround.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_UiFrameRateCounter.cs" />
@@ -126,6 +127,7 @@
     <Compile Include="Assets\DialougeManagerr.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshProFloatingText.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\OpenCanvas.cs" />
+    <Compile Include="Assets\wegrrevtbs.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\PickUpScript.cs" />
   </ItemGroup>
   <ItemGroup>

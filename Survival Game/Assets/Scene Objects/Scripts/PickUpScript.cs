@@ -1,6 +1,7 @@
 
 
 
+
 using UnityEngine;
 
 using UnityEngine.InputSystem;
@@ -21,7 +22,7 @@ public class PickUpScript : MonoBehaviour
 
     [Header("Transforms")]
     [SerializeField] private Transform GrabPoint;
-
+    
     //PickUp Variables
     private Transform tempTransform;
     private Rigidbody tempRigidBody;

@@ -10,12 +10,12 @@ public class controllAnimations : MonoBehaviour
 
 
     //bools & floats
-    float Sprinting;
+    bool Sprinting;
     bool Walking;
     bool Holding;
     bool falling;
     float inverseWeight;
-
+    bool Sliding;
     void Start()
     {
         gunScript = gameObject.GetComponent<PickUpScript>();
@@ -35,20 +35,26 @@ public class controllAnimations : MonoBehaviour
 
     private void setBools()
     {
-        animatorReference.SetFloat("Speed", Sprinting);
+        animatorReference.SetBool("Sprinting", Sprinting);
         animatorReference.SetBool("Walking", Walking);
         animatorReference.SetBool("Holding", Holding);
         animatorReference.SetBool("Falling", falling);
+        animatorReference.SetBool("Sliding", Sliding);
         inverseKinematic.weight = inverseWeight;
     }
 
 
     private void definebools()
     {
-        Sprinting = moveScript.giveState() == Move_Script.PlayerMovementStates.sprinting ? 2 : 1;
-        Walking = moveScript.giveState() == Move_Script.PlayerMovementStates.Walking || moveScript.giveState() == Move_Script.PlayerMovementStates.sprinting ? true : false;
-        Holding = gunScript.giveState() == PickUpScript.weaponState.HasItemEquiped ? true : false;
-        falling = moveScript.giveState() == Move_Script.PlayerMovementStates.Falling ? true : false;
-        inverseWeight = gunScript.giveState() == PickUpScript.weaponState.HasItemEquiped ? 1 : 0; 
+        Sprinting = moveScript.giveState() == Move_Script.PlayerMovementStates.sprinting;
+        Walking = moveScript.giveState() == Move_Script.PlayerMovementStates.Walking;
+        Holding = gunScript.giveState() == PickUpScript.weaponState.HasItemEquiped;
+        falling = moveScript.giveState() == Move_Script.PlayerMovementStates.Falling;
+        inverseWeight = gunScript.giveState() == PickUpScript.weaponState.HasItemEquiped ? 1 : 0;
+        Sliding = moveScript.giveState() == Move_Script.PlayerMovementStates.Sliding;
     }
+
+    
+
+
 }
