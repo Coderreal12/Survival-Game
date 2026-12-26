@@ -139,12 +139,19 @@ public class Move_Script : MonoBehaviour
         }
         if (Playerstates == PlayerMovementStates.Crouching)
         {
-            if (Crouching.action.WasPressedThisFrame()) ShouldCrouch = false;
+            if (Crouching.action.WasPressedThisFrame() && CheckUncrouch())
+            {
+                ShouldCrouch = true;
+            }
+            else if (Crouching.action.WasPressedThisFrame())
+            {
+                ShouldCrouch = false;
+            }
         }
     }
 
 
-    private void CheckUncrouch()
+    private bool CheckUncrouch()
     {
         RaycastHit hit;
         Ray ray = new Ray(slideUpCheck.position, Vector3.up);
@@ -152,9 +159,9 @@ public class Move_Script : MonoBehaviour
 
         Physics.Raycast(ray,out hit, SlideUpCheckRaycastDistance, SlideUpCheckLayerMask);
 
-        Debug.DrawRay(ray.origin, ray.direction, Color.red);
+        Debug.DrawRay(ray.origin, ray.direction * SlideUpCheckRaycastDistance, Color.red);
 
-        Debug.Log(hit.collider);
+        return hit.collider;
     }
 
 
