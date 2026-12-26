@@ -16,6 +16,12 @@ public class controllAnimations : MonoBehaviour
     bool falling;
     float inverseWeight;
     bool Sliding;
+    bool CrouchingMove;
+    bool CrouchingIdle;
+    
+
+
+
     void Start()
     {
         gunScript = gameObject.GetComponent<PickUpScript>();
@@ -40,6 +46,9 @@ public class controllAnimations : MonoBehaviour
         animatorReference.SetBool("Holding", Holding);
         animatorReference.SetBool("Falling", falling);
         animatorReference.SetBool("Sliding", Sliding);
+
+        animatorReference.SetBool("Crouching", CrouchingMove);
+        animatorReference.SetBool("CrouchingIdle", CrouchingIdle);
         inverseKinematic.weight = inverseWeight;
     }
 
@@ -52,6 +61,8 @@ public class controllAnimations : MonoBehaviour
         falling = moveScript.giveState() == Move_Script.PlayerMovementStates.Falling;
         inverseWeight = gunScript.giveState() == PickUpScript.weaponState.HasItemEquiped ? 1 : 0;
         Sliding = moveScript.giveState() == Move_Script.PlayerMovementStates.Sliding;
+        CrouchingIdle = moveScript.crawlingStates == Move_Script.CrawlingStates.CrawlingIdle;
+        CrouchingMove = moveScript.crawlingStates == Move_Script.CrawlingStates.Crawling;
     }
 
     

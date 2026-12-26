@@ -14,18 +14,17 @@ public class Move_Script : MonoBehaviour
     [SerializeField] private InputActionReference Sprinting;
     [SerializeField] private InputActionReference Crouching;
     private Vector2 MovingInput;
-    
-    
-    
+
+
+
     [Header("Movement Variables")]
     [SerializeField] float speed;
     private Rigidbody Rigid;
     float RealSpeed;
 
     //For Animation They Cant use Enums :(.
-    private bool isSprinting;
-    public bool Shouldsliding;
-    public bool ShouldCrouch;
+    
+    
     bool LeftControl;
 
     [Header("SphereCast")]
@@ -47,13 +46,32 @@ public class Move_Script : MonoBehaviour
     [SerializeField] private float SlowDownValues;
     [SerializeField] private CapsuleCollider SlidingCollider;
     [SerializeField] private CapsuleCollider NormalCollider;
-
+    [SerializeField] private Transform slideUpCheck;
+    [SerializeField] private float SlideUpCheckRaycastDistance;
+    [SerializeField] private LayerMask SlideUpCheckLayerMask;
     [Header("Camera Drop Variables")]
     [SerializeField] private Transform firstPersonPackage;
     float cameraDrop;
     [SerializeField] private float MaxDrop;
     [SerializeField] private float MinDrop;
     [SerializeField] private float dropSpeed;
+
+
+    [SerializeField] private bool Walking;
+    [SerializeField] private bool isSprinting;
+    [SerializeField] bool shouldSlide;
+    [SerializeField] bool ShouldCrouch;
+
+
+
+    public enum CrawlingStates
+    {
+        NotCrawling,
+        Crawling,
+        CrawlingIdle,
+    }
+    public CrawlingStates crawlingStates;
+
 
     public enum PlayerMovementStates
     {
@@ -69,19 +87,19 @@ public class Move_Script : MonoBehaviour
         Rigid = gameObject.GetComponent<Rigidbody>();
     }
 
-private void FixedUpdate()
+    private void FixedUpdate()
     {
         SetSpeed();
         HandleMove();
         MoveCamera();
-        SetPlayerStates();
+       
     }
-  
-
-   public PlayerMovementStates Playerstates;
 
 
-private void SetGrounded()
+    public PlayerMovementStates Playerstates;
+
+
+    private void SetGrounded()
     {
         Grounded = Physics.CheckSphere(SphereCastPosition.position, Radius, Grounds);
 
@@ -89,15 +107,18 @@ private void SetGrounded()
 
     void Update()
     {
+        
         SetValues();
         SetGrounded();
-        
+        Playerstates = SetPlayerStates();
         HandleJump();
+        SetCrouchingStates();
+
+        setBools();
+        CheckUncrouch();
+
+
         
-
-
-
-
 
     }
     private void SetValues()
@@ -107,36 +128,112 @@ private void SetGrounded()
         LeftControl = Crouching.action.WasPressedThisFrame();
         isSprinting = Sprinting.action.IsPressed();
 
-        if (LeftControl && Rigid.linearVelocity.magnitude >= SpeedForSliding) Shouldsliding = true;
+        if (LeftControl && Rigid.linearVelocity.magnitude >= SpeedForSliding) shouldSlide = true;
         else if (LeftControl) ShouldCrouch = true;
 
+        if (Playerstates == PlayerMovementStates.Sliding)
+        {
+            shouldSlide = Rigid.linearVelocity.magnitude >= SlideSpeedEnd;
+            if (JumpButton.action.WasPressedThisFrame()) shouldSlide = false;
+            if (!shouldSlide) ShouldCrouch = true;
+        }
+        if (Playerstates == PlayerMovementStates.Crouching)
+        {
+            if (Crouching.action.WasPressedThisFrame()) ShouldCrouch = false;
+        }
     }
+
+
+    private void CheckUncrouch()
+    {
+        RaycastHit hit;
+        Ray ray = new Ray(slideUpCheck.position, Vector3.up);
+
+
+        Physics.Raycast(ray,out hit, SlideUpCheckRaycastDistance, SlideUpCheckLayerMask);
+
+        Debug.DrawRay(ray.origin, ray.direction, Color.red);
+
+        Debug.Log(hit.collider);
+    }
+
+
     private void HandleJump()
     {
         if (Playerstates is not PlayerMovementStates.Falling) Jump();
     }
 
-    private void SetPlayerStates()
+
+    private void setBools()
     {
-        //Setting The player State
         var Moving = new Vector2(0, 0);
-        //If the is moving  //He is walking : yes               // He is idle : no
-        Playerstates = MovingInput != Moving? PlayerMovementStates.Walking : PlayerMovementStates.Idle;
+        Walking = MovingInput != Moving;
 
-        //If the player is sprinting and the player is walking                          
-        Playerstates = isSprinting && Playerstates is PlayerMovementStates.Walking? PlayerMovementStates.sprinting : Playerstates;
 
-        Playerstates = ShouldCrouch ? PlayerMovementStates.Crouching : Playerstates;
-        //If the Player toggled sliding;  Set it to sliding.
-
-        //Playerstates = Shouldsliding? PlayerMovementStates.Sliding : Playerstates;
-
-        //If the player is NOT grounded         // Make him Fall               //Contiune any Player state is was curently 
-        Playerstates = !Grounded? Playerstates = PlayerMovementStates.Falling : Playerstates;
-        
 
 
     }
+
+
+    private PlayerMovementStates SetPlayerStates()
+    {
+
+        //If player is not Grounded 
+if (!Grounded)
+        {
+            return PlayerMovementStates.Falling;
+        }
+//If the player is NOT sliding and should Crouch
+if (!shouldSlide && ShouldCrouch)
+        {
+            return  PlayerMovementStates.Crouching;
+        }
+//If the player is sliding
+ if (shouldSlide)
+        {
+            return PlayerMovementStates.Sliding;
+        }
+//If the player is walking and sprinting
+if (Walking && isSprinting)
+        {
+            return PlayerMovementStates.sprinting;
+        }
+//If the player is just walking
+ if (Walking)
+        {
+            return PlayerMovementStates.Walking;
+        }
+
+            return PlayerMovementStates.Idle;
+        
+//If you shouldnt slide but should Crouch then set it to crouch.
+    }
+    
+    private void SetCrouchingStates()
+    {
+        var Moving = new Vector2(0, 0);
+        if (Playerstates == PlayerMovementStates.Crouching)
+        {
+            if (MovingInput != Moving)
+            {
+
+                crawlingStates = CrawlingStates.Crawling;
+            }
+            else
+            {
+                crawlingStates = CrawlingStates.CrawlingIdle;
+            }
+            
+                
+
+            
+        }
+        else
+        {
+            crawlingStates = CrawlingStates.NotCrawling;
+        }
+    }
+
     private void HandleMove()
     {
 
@@ -182,7 +279,7 @@ private void SetGrounded()
         Rigid.AddRelativeForce(MovingInput.x * RealSpeed, 0, MovingInput.y * RealSpeed);
         NormalCollider.enabled = false;
         SlidingCollider.enabled = true;
-        if (Crouching.action.WasPressedThisFrame()) ShouldCrouch = false;
+        
     }
     private void Jump()
     {
@@ -194,8 +291,8 @@ private void SetGrounded()
     {
        
         Rigid.AddForce(transform.forward * RealSpeed);
-        Shouldsliding = Rigid.linearVelocity.magnitude >= SlideSpeedEnd;
-        if (Playerstates == PlayerMovementStates.Falling) Shouldsliding = false;
+        
+        
         NormalCollider.enabled = false;
         SlidingCollider.enabled = true;
 
