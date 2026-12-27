@@ -23,10 +23,21 @@ This week I
 -    Better Map Creation
 -    Sliding/crouching Mechanic
 -    Made my player controller fully humanoid to work with ragdolls
--    Made my moventscript better
+-    Made my movement script better
 -    Made the player health and Death Script work
 
-First lets talk about the NPC: For my NPC I added it able to attack the player. It works by playing the attack animation, and I made it so that a sphere cast is attached to it. When the sphere cast collides with the player, then deduct the set amount of health from the player.
+First lets talk about the NPC: For my NPC I added it able to attack the player. It works by playing the attack animation, and I made it so that a sphere cast is attached to it. When the sphere cast collides with the player, then deduct the set amount of health from the player. It also works on a cooldown systtem that waits the set amount of time until it can attack again once it has hit the player.
+<img width="1026" height="782" alt="image" src="https://github.com/user-attachments/assets/6655353c-4256-4d3a-8154-aa9d21675bcd" />
+
+
+My health script was pretty simple. All I had to do was add a float that states the health and add some functions to it 
+<img width="373" height="323" alt="image" src="https://github.com/user-attachments/assets/ac5f2595-8230-4b9b-9ac2-7e68427f83de" />
+
+Next For my dialogue system, I did watch a tutorial however How I did it did differ, First instead of using separate scripts Im using scriptable objects for the types of dialouge. I also made the dialouge work with triggers, colliders, and  keys on the keyboard instead of just buttons. 
+<img width="759" height="53" alt="image" src="https://github.com/user-attachments/assets/2b79f341-d932-4083-967d-7de5313f55e3" />
+
+
+
 
 
 *AI DECLARATION* AI was used in this game however I did ask it for some parts of the gamne such as debugging, and learning new features.
