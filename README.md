@@ -12,15 +12,27 @@ Week 4:
 
 I added A TON of features (Its winter break). 
 
-Before ANything I started off the week wth this stupid bug where the animations wern't working propley, and after an hour of debggung I found out 
+Before ANything I started the week wth this stupid bug where the animations wern't working propley, and after an hour of debggung I found out 
 
-This week 
+This week I 
+-    Added More features to my NPC
+-    Made a health script
+-    Made a fully working Dialouge system for my game
+-    Made a grabbing script (like Karlson)
+-    Added More assets
+-    Better Map Creation
+-    Sliding/crouching Mechanic
+-    Made my player controller fully humanoid to work with ragdolls
+-    Made my moventscript better
+-    Made the player health and Death Script work
+
+First lets talk about the NPC: For my NPC I added it able to attack the player. It works by playing the attack animation, and I made it so that a sphere cast is attached to it. When the sphere cast collides with the player, then deduct the set amount of health from the player.
 
 
-*AI DECLARATION* Ai was used in this game however I did ask it for some parts of the gamne such as debugging, and learning new features.
-
+*AI DECLARATION* AI was used in this game however I did ask it for some parts of the gamne such as debugging, and learning new features.
+*Art/asset Declaration* 90 percent of the animations I got off of Mixamo or replicated from somewhere elese.
 Week 3: 
-A little bit of learning a mostly just optimizing code.
+A little bit of learning and mostly just optimizing code.
 
 This week to summarize: It was a week where I added a few more features but mostly worked on optimziations for the game.\
 
