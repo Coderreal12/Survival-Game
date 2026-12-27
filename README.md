@@ -7,6 +7,18 @@ Extract Folder
 open Extracted folder and double click the SurvivalGame.exe File
 <img width="470" height="711" alt="image" src="https://github.com/user-attachments/assets/43317acd-a4c4-4f4e-a313-12a1943107da" />
 
+
+Week 4:
+
+I added A TON of features (Its winter break). 
+
+Before ANything I started off the week wth this stupid bug where the animations wern't working propley, and after an hour of debggung I found out 
+
+This week 
+
+
+*AI DECLARATION* Ai was used in this game however I did ask it for some parts of the gamne such as debugging, and learning new features.
+
 Week 3: 
 A little bit of learning a mostly just optimizing code.
 
