@@ -5,7 +5,7 @@ public class Health : MonoBehaviour
 
     private float PlayerHealth = 100f;
     private Die_Player PlayerDie;
-
+   
     private void Start()
     {
         PlayerDie = gameObject.GetComponent<Die_Player>();
@@ -14,7 +14,7 @@ public class Health : MonoBehaviour
     {
         if (PlayerHealth <= 0) Die();
         PlayerHealth = Mathf.Clamp(PlayerHealth, 0, 100);
-
+        
 
     }
     public void Attack(float Deduction)

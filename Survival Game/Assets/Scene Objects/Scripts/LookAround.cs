@@ -124,8 +124,8 @@ public class LookAround : MonoBehaviour
     }
     private void InputValues()
     {
-    Y += MouseLook.x;
-        X += MouseLook.y;
+    Y += MouseLook.x / Senstivity * 2;
+        X += MouseLook.y / Senstivity * 2;
        
         X = Mathf.Clamp(X, xMin, xMax);
     }
@@ -152,6 +152,11 @@ public class LookAround : MonoBehaviour
 
 
 
+    }
+
+    public void AdjustSenstivity(float Adjust)
+    {
+        Senstivity = Adjust;
     }
 
 }
