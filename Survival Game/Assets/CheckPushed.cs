@@ -2,15 +2,18 @@ using UnityEngine;
 
 public class CheckPushed : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private Transform Raycast;
+    [SerializeField] private float RaycastMaxdistance;
+    public bool isPushed { get; private set; }
+
+    private void Update()
     {
+        
+        isPushed = Physics.Raycast(Raycast.position, Vector3.down, RaycastMaxdistance, LayerMask.GetMask("Ground"));
         
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+
+
+
 }

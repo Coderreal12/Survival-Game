@@ -40,7 +40,7 @@ public class AdjustGraphics : MonoBehaviour
 
     public void AdjustSenstivity()
     {
-        Debug.Log(SenstivitySlider);
+        Mouse.AdjustSenstivity(SenstivitySlider.value);
     }
 
 }
