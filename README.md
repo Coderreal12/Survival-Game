@@ -17,7 +17,7 @@ Before ANything I started the week wth this stupid bug where the animations wern
 This week I 
 -    Added More features to my NPC
 -    Made a health script
--    Made a fully working Dialouge system for my game
+-    Made a fully working dialogue system for my game
 -    Made a grabbing script (like Karlson)
 -    Added More assets
 -    Better Map Creation
@@ -37,12 +37,18 @@ Next For my dialogue system, I did watch a tutorial however How I did it did dif
 <img width="759" height="53" alt="image" src="https://github.com/user-attachments/assets/2b79f341-d932-4083-967d-7de5313f55e3" />
 
 
+Now the grabbing script. For the grabbing script I have made this before However I tried to make it differnt. I first tried to make it work with the spring joint but the physcis were too good kinda and it would float arouind it too much. So instead I programmed it like how I used too and just added a force in the directoin divided the linear velocity times 15f.
+<img width="700" height="495" alt="image" src="https://github.com/user-attachments/assets/151d4e1d-b757-4d42-a372-aed790bc9373" />
 
+Next I added a three more assets. A cube, a door that opens when pressed, and a button. The cube works with the grab script, and the button was very cooL! It works by having a spring joint making it go up and then I turned of the colliders for the buttons and its base so it appears like the button actialy has tension. And for the script it works by sending a raycast down and if the raycast touches the floor then it will activate the door to go up.
 
 
 *AI DECLARATION* AI was used in this game however I did ask it for some parts of the gamne such as debugging, and learning new features.
-*Art/asset Declaration* 90 percent of the animations I got off of Mixamo or replicated from somewhere elese.
-Week 3: 
+*Art/asset Declaration* 90 percent of the animations I got off of Mixamo or replicated from somewhere else.
+
+
+Week 3:
+
 A little bit of learning and mostly just optimizing code.
 
 This week to summarize: It was a week where I added a few more features but mostly worked on optimziations for the game.\
