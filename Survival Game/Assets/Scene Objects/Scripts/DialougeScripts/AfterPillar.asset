@@ -10,11 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 614ed4b41c7eb1b4a91a830cc4484a04, type: 3}
-  m_Name: EndOfCorrador
+  m_Name: AfterPillar
   m_EditorClassIdentifier: Assembly-CSharp::DialogeScrips
   Name: 
   DialougeSentences:
-  - Nice To see you survived
-  - Click 'q' to hold Box
-  - Place box on button
-  - ' '
+  - Theres a monster
+  - Press "Left Controll" To Crouch
+  - Try to avoid Him
+  - 'Get to the end of the corrador and place the button onto the button '
+  - There's a way out
