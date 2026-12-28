@@ -7,10 +7,58 @@ Extract Folder
 open Extracted folder and double click the SurvivalGame.exe File
 <img width="470" height="711" alt="image" src="https://github.com/user-attachments/assets/43317acd-a4c4-4f4e-a313-12a1943107da" />
 
-Week 3: 
-A little bit of learning a mostly just optimizing code.
 
-This week to summarize: It was a week where I added a few more features but mostly worked on optimziations for the game.\
+Week 4:
+
+I added A TON of features (Its winter break). 
+
+Before ANything I started the week wth this stupid bug where the animations wern't working propley, and after an hour of debggung I found out 
+
+This week I 
+-    Added More features to my NPC
+-    Made a health script
+-    Made a fully working dialogue system for my game
+-    Made a grabbing script (like Karlson)
+-    Added More assets
+-    Better Map Creation
+-    Sliding/crouching Mechanic
+-    Made my player controller fully humanoid to work with ragdolls
+-    Made my movement script better
+-    Made the player health and Death Script work
+
+First lets talk about the NPC: For my NPC I added it able to attack the player. It works by playing the attack animation, and I made it so that a sphere cast is attached to it. When the sphere cast collides with the player, then deduct the set amount of health from the player. It also works on a cooldown systtem that waits the set amount of time until it can attack again once it has hit the player.
+<img width="1026" height="782" alt="image" src="https://github.com/user-attachments/assets/6655353c-4256-4d3a-8154-aa9d21675bcd" />
+
+
+My health script was pretty simple. All I had to do was add a float that states the health and add some functions to it 
+<img width="373" height="323" alt="image" src="https://github.com/user-attachments/assets/ac5f2595-8230-4b9b-9ac2-7e68427f83de" />
+
+Next For my dialogue system, I did watch a tutorial however How I did it did differ, First instead of using separate scripts Im using scriptable objects for the types of dialouge. I also made the dialouge work with triggers, colliders, and  keys on the keyboard instead of just buttons. 
+<img width="759" height="53" alt="image" src="https://github.com/user-attachments/assets/2b79f341-d932-4083-967d-7de5313f55e3" />
+
+
+Now the grabbing script. For the grabbing script I have made this before However I tried to make it differnt. I first tried to make it work with the spring joint but the physcis were too good kinda and it would float arouind it too much. So instead I programmed it like how I used too and just added a force in the directoin divided the linear velocity times 15f.
+<img width="700" height="495" alt="image" src="https://github.com/user-attachments/assets/151d4e1d-b757-4d42-a372-aed790bc9373" />
+
+Next I added a three more assets. A cube, a door that opens when pressed, and a button. The cube works with the grab script, and the button was very cooL! It works by having a spring joint making it go up and then I turned of the colliders for the buttons and its base so it appears like the button actialy has tension. And for the script it works by sending a raycast down and if the raycast touches the floor then it will activate the door to go up.
+
+I also updated the map to look more like a horror game with the lighting 
+<img width="1029" height="728" alt="image" src="https://github.com/user-attachments/assets/71dccf38-c354-4a94-b14f-15b8fdfe5211" />
+
+Next I added a slidnig/crouching mechanic that works by adding to a player state, also while doing my movment controller I realized just how unorganized my old code was. So I did ask ChagGPT what was wrong with it and while it did tell me what to do I DID NOT copy and p[aste and made some changes of what it told me to do. for organization Anyways I added the sliding/crouching mechanic and then added a extra raycast that fires off when crouching to check if you can uncrouch and if you are are sliding then it will automaticly put you into crouching mode. 
+
+And Finally I added a death and health script so that when the health script goes below 0 for the float of the player's health, then the die() function gets activated. The die() function basically turns off all of the scripts on the player, including the animator (This is where the humanoid player comes in) which activates the ragdoll (You need a humainoid avatar player for this) and then parents the camera to the player and I will soon add a death screen.
+
+
+*AI DECLARATION* AI was used in this game however I did ask it for some parts of the gamne such as debugging, and learning new features.
+*Art/asset Declaration* 90 percent of the animations I got off of Mixamo or replicated from somewhere else.
+
+
+Week 3:
+
+A little bit of learning and mostly just optimizing code.
+
+This week, to summarize: I added a few more features but mostly worked on optimizations for the game.
 
 These topics include
 - Refining My navmesh system
