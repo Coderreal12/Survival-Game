@@ -134,7 +134,14 @@ public class Move_Script : MonoBehaviour
         if (Playerstates == PlayerMovementStates.Sliding)
         {
             shouldSlide = Rigid.linearVelocity.magnitude >= SlideSpeedEnd;
-            if (JumpButton.action.WasPressedThisFrame()) shouldSlide = false;
+            if (JumpButton.action.WasPressedThisFrame())
+            {
+                Playerstates = PlayerMovementStates.Idle;
+                ShouldCrouch = false;
+shouldSlide = false ;
+            }
+
+            
             if (!shouldSlide) ShouldCrouch = true;
         }
         if (Playerstates == PlayerMovementStates.Crouching)

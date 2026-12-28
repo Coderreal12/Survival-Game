@@ -96,6 +96,7 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ShaderPropAnimator.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\DialougeScripts\DialogeScrips.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextInfoDebugTool.cs" />
+    <Compile Include="Assets\DestroyOnHit.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs" />
     <Compile Include="Assets\AddDialougeAtButton.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01_UGUI.cs" />
@@ -113,6 +114,7 @@
     <Compile Include="Assets\Scene Objects\Scripts\controllAnimations.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\Move_Script.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\Collsiion.cs" />
+    <Compile Include="Assets\ObjectiveManager.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\CameraController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
     <Compile Include="Assets\Die_Player.cs" />
@@ -132,6 +134,7 @@
     <Compile Include="Assets\Scene Objects\Scripts\OpenCanvas.cs" />
     <Compile Include="Assets\wegrrevtbs.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\PickUpScript.cs" />
+    <Compile Include="Assets\KillPlayerIfTouched.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

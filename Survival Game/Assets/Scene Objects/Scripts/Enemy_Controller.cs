@@ -9,11 +9,13 @@ using UnityEngine.AI;
 
 public class Enemy_Controller : MonoBehaviour
 {
-
+    [SerializeField] bool isStatic;
     [Header("Player Variables")]
     [SerializeField] private Transform Player;
     [SerializeField] Transform zombieBody;
-
+    [SerializeField] private Move_Script PlayerScript;
+    [SerializeField] private float MinLook;
+    [SerializeField] private float MaxLook;
     private Vector3 MoveTo;
 
     //For looking: Right now I either want to have a parent that looks at it or I want to have each one save  their transfomrs at the start and add that offset to the look angle.
@@ -33,12 +35,13 @@ public class Enemy_Controller : MonoBehaviour
     private float time;
     float Idletime;
     private Ray ray;
-    
+
     private float StateSwitchBuffer;
     public enum ZombieState
     {
         Chasing,
         Patrolling,
+        isStatic,
     }
     public ZombieState zombieState;
 
@@ -46,23 +49,47 @@ public class Enemy_Controller : MonoBehaviour
     private void Start()
     {
         Zombie = gameObject.GetComponent<NavMeshAgent>();
-        
-        
+
+
         Idletime = Random.Range(3, 6);
-        InvokeRepeating(nameof(All), 0,.2f);
-        
+        InvokeRepeating(nameof(All), 0, .2f);
+
     }
 
-   
+
     private void Update()
     {
 
-        
-zombieStates();
-        
-    }
-    
+        SetRadius();
+        zombieStates();
 
+    }
+    private void SetRadius()
+    {
+        switch(PlayerScript.giveState())
+        {
+            case Move_Script.PlayerMovementStates.Idle:
+                MaxLook = 90;
+                MinLook = -90;
+                break;
+            case Move_Script.PlayerMovementStates.Walking:
+                MaxLook = 115;
+                MinLook = -115;
+                break;
+            case Move_Script.PlayerMovementStates.sprinting:
+                MaxLook = 180;
+                MinLook = -180;
+                break;
+            case Move_Script.PlayerMovementStates.Crouching:
+                MaxLook = 45;
+                MinLook = -45;
+                    break;
+            default:
+               
+                    break;
+        }
+    }
+   
     private void All()
     {
 CheckVision();
@@ -72,7 +99,10 @@ CheckVision();
         {
             zombieState = ZombieState.Patrolling;
         }
-
+        if (isStatic == true)
+        {
+            zombieState = ZombieState.isStatic;
+        }
     }
     //Set the sight eual anles to look and then add the ones.
     
@@ -100,7 +130,7 @@ CheckVision();
     {
         sightforangles.LookAt(Player.position);
 
-        if (sightforangles.eulerAngles.y >= 180f || sightforangles.eulerAngles.y <= 0f) return false;
+        if (sightforangles.eulerAngles.y >= MaxLook || sightforangles.eulerAngles.y <= MinLook) return false;
         return true;
         
     }    
@@ -109,10 +139,7 @@ CheckVision();
     {
         var Sphere = Physics.CheckSphere(SphereCheck.position, Radius, LayerMask.GetMask("Player"));
         //For each Sight variables Make the player findPLayer.
-        
-            
             //If the raycast sense the player then Make the Zombie Chase The player 
-
             if (Sphere && Checkray()) 
             {
                 zombieState = ZombieState.Chasing;
@@ -122,21 +149,7 @@ CheckVision();
             {
                 StateSwitchBuffer+= Time.deltaTime;
             }
-            
-                //If it does not sense the player then set it to patrolling.
-
-                
-        
-
-
-        
-
-
     }
-
-
-    
-
     private void zombieStates()
     {
         switch (zombieState)
@@ -150,13 +163,18 @@ CheckVision();
                 Zombie.stoppingDistance = 0;
                 Patroll();
                 break;
-
+            case ZombieState.isStatic:
+                if(Checkray())
+                {
+                   
+                    zombieState = ZombieState.Chasing;
+                    isStatic = false;
+                }
+                break;
         }
 
        
     }
-    
-
 private void chasePlayer()
     {
 

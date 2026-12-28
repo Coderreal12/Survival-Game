@@ -90,7 +90,9 @@ public class PickUpObjects : MonoBehaviour
         else
         {
             var direction = Holding.position - tempTransform.position;
-            tempRigid.AddForce(direction * HoldingForce - tempRigid.linearVelocity * 15f);
+            if (Hit.collider.CompareTag("Zombie")) tempRigid.AddForce(direction * HoldingForce * 3 - tempRigid.linearVelocity * 30f);
+            else tempRigid.AddForce(direction * HoldingForce - tempRigid.linearVelocity * 22f);
+                        
         }
         
         

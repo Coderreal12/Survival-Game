@@ -124,9 +124,9 @@ public class LookAround : MonoBehaviour
     }
     private void InputValues()
     {
-    Y += MouseLook.x / Senstivity * 2;
-        X += MouseLook.y / Senstivity * 2;
-       
+    Y += MouseLook.x;
+        X += MouseLook.y;
+        //Camera.main.transform.eulerAngles = new Vector3(Mathf.Clamp( Camera.main.transform.eulerAngles.x,xMin,xMax), Camera.main.transform.eulerAngles.y, Camera.main.transform.eulerAngles.z);
         X = Mathf.Clamp(X, xMin, xMax);
     }
 
