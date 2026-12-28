@@ -1,40 +1,49 @@
 using System.Net;
+using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class Button_To_Door : MonoBehaviour
 {
-    [SerializeField] private CheckPushed Button;
+    [SerializeField] private CheckPushed[] Button;
     [SerializeField] private Vector3 PushUpPerFrame;
-    
-     private float time;
+    private bool PressThisFrame;
+    private Rigidbody Rigid;
     void Start()
     {
-        
+        Rigid = gameObject.GetComponent<Rigidbody>();
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
         
-
-        if (Button.isPushed)
+        foreach(CheckPushed Script in Button)
         {
-            Slide(1);
+if (Script.isPushed)
+        {
+
+                PressThisFrame = true;
+                break;
         }
         else
         {
-            Slide(-1);
+
+                PressThisFrame = false;
+        }
         }
 
-        transform.position = ClampPosition();
-    }
+        Debug.Log(PressThisFrame);
 
+        Slide(PressThisFrame ? 1 : -1);
+    }
+    
     private void Slide(int Direction)
     {
-        transform.position += new Vector3(PushUpPerFrame.x,PushUpPerFrame.y * Direction, PushUpPerFrame.z);
+        Rigid.linearVelocity = new Vector3(0, 0, 0);
+        Rigid.AddForce(PushUpPerFrame.x, PushUpPerFrame.y * Direction, PushUpPerFrame.z);
     }
 
-    private Vector3 ClampPosition() => new Vector3(transform.position.x, Mathf.Clamp(transform.position.y, 2.8f, 8.5f), transform.position.z);
-
+    
 
 }
