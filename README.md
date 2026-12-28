@@ -42,6 +42,13 @@ Now the grabbing script. For the grabbing script I have made this before However
 
 Next I added a three more assets. A cube, a door that opens when pressed, and a button. The cube works with the grab script, and the button was very cooL! It works by having a spring joint making it go up and then I turned of the colliders for the buttons and its base so it appears like the button actialy has tension. And for the script it works by sending a raycast down and if the raycast touches the floor then it will activate the door to go up.
 
+I also updated the map to look more like a horror game with the lighting 
+<img width="1029" height="728" alt="image" src="https://github.com/user-attachments/assets/71dccf38-c354-4a94-b14f-15b8fdfe5211" />
+
+Next I added a slidnig/crouching mechanic that works by adding to a player state, also while doing my movment controller I realized just how unorganized my old code was. So I did ask ChagGPT what was wrong with it and while it did tell me what to do I DID NOT copy and p[aste and made some changes of what it told me to do. for organization Anyways I added the sliding/crouching mechanic and then added a extra raycast that fires off when crouching to check if you can uncrouch and if you are are sliding then it will automaticly put you into crouching mode. 
+
+And Finally I added a death and health script so that when the health script goes below 0 for the float of the player's health, then the die() function gets activated. The die() function basically turns off all of the scripts on the player, including the animator (This is where the humanoid player comes in) which activates the ragdoll (You need a humainoid avatar player for this) and then parents the camera to the player and I will soon add a death screen.
+
 
 *AI DECLARATION* AI was used in this game however I did ask it for some parts of the gamne such as debugging, and learning new features.
 *Art/asset Declaration* 90 percent of the animations I got off of Mixamo or replicated from somewhere else.
@@ -51,7 +58,7 @@ Week 3:
 
 A little bit of learning and mostly just optimizing code.
 
-This week to summarize: It was a week where I added a few more features but mostly worked on optimziations for the game.\
+This week, to summarize: I added a few more features but mostly worked on optimizations for the game.
 
 These topics include
 - Refining My navmesh system
