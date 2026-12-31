@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9c87d24e8b1e974e851df1e23bee50f, type: 3}
   m_Name: Apple
   m_EditorClassIdentifier: Assembly-CSharp::ItemInfo
+  ItemItHolds: {fileID: 8380955673706889923, guid: cf16bea9726346e4ab7dc2a3294adb13, type: 3}
   ItemType: Food
   ItemName: Apple
   KeyPassword: 0

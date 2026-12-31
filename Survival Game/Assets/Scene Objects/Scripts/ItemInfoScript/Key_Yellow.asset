@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9c87d24e8b1e974e851df1e23bee50f, type: 3}
   m_Name: Key_Yellow
   m_EditorClassIdentifier: Assembly-CSharp::ItemInfo
+  ItemItHolds: {fileID: 5258755569838834109, guid: 33b9bc6a2e20eaa4181e0792c9ce8e12, type: 3}
   ItemType: Key
   ItemName: Key_Yellow
   KeyPassword: 1

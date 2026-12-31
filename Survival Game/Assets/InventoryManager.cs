@@ -2,10 +2,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using NUnit.Framework;
-using JetBrains.Annotations;
-using Newtonsoft.Json.Bson;
-using Unity.Collections.LowLevel.Unsafe;
+
 
 
 public class InventoryManager : MonoBehaviour
@@ -16,6 +13,8 @@ public class InventoryManager : MonoBehaviour
     [SerializeField] private Image[] Boxes;
     [SerializeField] private int AtBox;
     private string[] Slots = new string[8];
+    [SerializeField] private InputActionReference[] Number;
+    [SerializeField] private InputActionReference DropItem;
     int AmountOfBoxes;
 
     private struct BoxPackage
@@ -72,7 +71,23 @@ private void SetEachInventorySlotToASpace()
     private void GetTheSelectedBox()
     {
         //Reads the value of the scroll Wheel
-        AtBox += ((int)Scroll.action.ReadValue<Vector2>().y);
+       
+            AtBox += ((int)Scroll.action.ReadValue<Vector2>().y);
+       
+
+        int x = 0;
+            foreach (InputActionReference Action in Number)
+            {
+                if (Action.action.WasPressedThisFrame())
+                {
+                AtBox = x;
+                    break;
+                }
+            x++;
+            }
+
+       
+        
         //Clamps the value of the scroll wheel
         ClampBox();
 
@@ -88,10 +103,13 @@ private void SetEachInventorySlotToASpace()
 
     public void AddItem(string Name)
     {
+        //if the Box it wants to add the Item it is not empty then se the text to the Name of the object.
         if (boxPackage[AtBox].TextField.text == " ")
         {
+         
             boxPackage[AtBox].TextField.SetText(Name);
         }
+        //If it isnt empty then add to the Box it is in;
         else
         {
             AtBox++;
@@ -99,6 +117,19 @@ private void SetEachInventorySlotToASpace()
             AddItem(Name);
         }
         
+    }
+
+
+    public bool CheckIfItemIsBeingHeld(ref string Name)
+    {
+        if (boxPackage[AtBox].TextField.text != " " && DropItem.action.WasPressedThisFrame())
+        {
+
+            Name = boxPackage[AtBox].TextField.text;
+            boxPackage[AtBox].TextField.SetText(" ");
+            return true;
+        }
+        return false;
     }
 
 }

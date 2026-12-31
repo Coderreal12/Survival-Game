@@ -297,7 +297,7 @@ if (Walking && isSprinting)
     }
     private void Jump()
     {
-        if (JumpButton.action.WasPressedThisFrame() && Grounded) Rigid.AddRelativeForce(0, JumpForce, 0);
+        if (JumpButton.action.WasPressedThisFrame() && Grounded) Rigid.AddRelativeForce(0, JumpForce, 0,ForceMode.Impulse);
         
         
     }

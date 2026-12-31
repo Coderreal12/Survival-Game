@@ -14,7 +14,7 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] private InventoryManager playerInventory;
     private Dictionary<string, ItemInfo> PlayerItems = new();
     private Dictionary<string, int> NumberOfItems = new();
-
+    private string TempString;
     void Start()
     {
         
@@ -31,8 +31,17 @@ public class PlayerInventory : MonoBehaviour
             AddItemToInventory();
         }
         
-        
+        //Working on: Getting the object and dropping it.
+        //First: I need to check if it is holding an item acsess it in my dictionary and then if T is pressed It will drop.
 
+        if (playerInventory.CheckIfItemIsBeingHeld(ref TempString))
+        {
+            GameObject Tempgame = Instantiate(PlayerItems[TempString].ItemItHolds);
+            Tempgame.transform.position = transform.position + transform.forward * 3 ;
+            PlayerItems.Remove(TempString);
+            NumberOfItems.Remove(TempString);
+            //Debug.Log(TempString);
+        }
 
     }
 
@@ -49,11 +58,12 @@ public class PlayerInventory : MonoBehaviour
 //Adds the ItemInfoAndTheItemType
         PlayerItems.Add(tempItemInfo.ItemName, tempItemInfo);
         NumberOfItems.Add(tempItemInfo.ItemName, 1);
-            playerInventory.AddItem(tempItemInfo.ItemName);
+        playerInventory.AddItem(tempItemInfo.ItemName);
             Debug.Log("Item has been stored!");
         }
         else 
         {
+
             NumberOfItems[tempItemInfo.name]++;
             
             
@@ -70,8 +80,13 @@ public class PlayerInventory : MonoBehaviour
         Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
 
         Physics.Raycast(ray,out Hit, MaxRaycastDistance);
+        
+
         if (Hit.collider != null && Hit.collider.CompareTag("Item") && Interact.action.WasPressedThisFrame())
+        {
+            Destroy(Hit.collider.gameObject);
             return true;
+        }
         else
             return false;
        

@@ -299,7 +299,7 @@ MonoBehaviour:
     m_Bits: 16255
   Radius: 0.1
   AirSlowDownSpeed: 0.1
-  JumpForce: 400
+  JumpForce: 10
   JumpButton: {fileID: -2099379676528639254, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
   BeforeVelo: {x: 0, y: 0, z: 0}
   MaxSpeed: 10
@@ -471,7 +471,7 @@ CapsuleCollider:
   m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.41065347
+  m_Radius: 0.3
   m_Height: 1.9787638
   m_Direction: 1
   m_Center: {x: 2.079144e-16, y: 0.06892693, z: 0.110369295}
@@ -494,7 +494,7 @@ CapsuleCollider:
   m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.41065347
+  m_Radius: 0.3
   m_Height: 0.9586201
   m_Direction: 1
   m_Center: {x: 2.079144e-16, y: -0.44208837, z: 0.110369295}
@@ -562,6 +562,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   MaxRaycastDistance: 3
   Interact: {fileID: 1781555164194001046, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
+  playerInventory: {fileID: 0}
 --- !u!1 &891139122347367498
 GameObject:
   m_ObjectHideFlags: 0
