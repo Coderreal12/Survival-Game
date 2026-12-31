@@ -266,8 +266,8 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\AtmosphericScattering\ExponentialFog.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Material\GGXConvolution\IBLFilterGGX.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Water\HDRenderPipeline.WaterSystem.Decals.cs" />
-    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Material\LTCAreaLight\Generated\LtcData.BRDF_CookTorrance.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Water\Timeline\WaterPlayableAsset.cs" />
+    <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Material\LTCAreaLight\Generated\LtcData.BRDF_CookTorrance.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Compositor\ShaderProperty.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Material\Unlit\UnlitAPI.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.high-definition@6461a40020a9\Runtime\Lighting\Light\HDAdditionalLightData.Types.cs" />

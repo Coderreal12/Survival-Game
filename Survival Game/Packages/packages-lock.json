@@ -1,5 +1,12 @@
 {
   "dependencies": {
+    "ayellowpaper.serialized-dictionary": {
+      "version": "https://github.com/ayellowpaper/SerializedDictionary.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "a709090ac35b99ab3a0a2ce380664387fd60bc22"
+    },
     "com.daniel-geo.unityhackatime": {
       "version": "https://github.com/daniel-geo/unity-hackatime.git#package",
       "depth": 0,
@@ -8,13 +15,12 @@
       "hash": "5ac210a9a287428cb876ce9ea4ef14fe31e115b7"
     },
     "com.prenominal.realtimecsg": {
-      "version": "https://github.com/Nuklear-Interactive/Realtime-CSG-2.0.git",
+      "version": "file:com.prenominal.realtimecsg",
       "depth": 0,
-      "source": "git",
+      "source": "embedded",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.2"
-      },
-      "hash": "2c2270858b2ab6ef371768fdb60746c26d1f914d"
+      }
     },
     "com.unity.ai.navigation": {
       "version": "2.0.17",

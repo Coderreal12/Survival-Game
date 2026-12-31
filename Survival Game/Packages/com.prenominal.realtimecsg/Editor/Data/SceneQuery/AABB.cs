@@ -1,0 +1,205 @@
+﻿using System;
+using System.Runtime.InteropServices;
+using UnityEngine;
+
+namespace RealtimeCSG
+{
+    [Serializable, StructLayout(LayoutKind.Sequential, Pack = 4)]
+    internal struct AABB
+    {
+        public float MinX;
+        public float MaxX;
+
+        public float MinY;
+        public float MaxY;
+
+        public float MinZ;
+        public float MaxZ;
+
+        public static readonly AABB Empty = new AABB
+        {
+            MinX = float.PositiveInfinity
+          , MinY = float.PositiveInfinity
+          , MinZ = float.PositiveInfinity
+          , MaxX = float.NegativeInfinity
+          , MaxY = float.NegativeInfinity
+          , MaxZ = float.NegativeInfinity
+        };
+
+        public Vector3 Center
+        {
+            get
+            {
+                if (Valid == true)
+                {
+                    return new Vector3((MinX + MaxX) * 0.5f, (MinY + MaxY) * 0.5f, (MinZ + MaxZ) * 0.5f);
+                }
+                else
+                {
+                    return Vector3.zero;
+                }
+            }
+        }
+
+        public Vector3 Size
+        {
+            get
+            {
+                if (Valid == true)
+                {
+                    return new Vector3(MaxX - MinX, MaxY - MinY, MaxZ - MinZ);
+                }
+                else
+                {
+                    return Vector3.zero;
+                }
+            }
+        }
+
+        public Vector3 Min
+        {
+            get => new Vector3(MinX, MinY, MinZ);
+            set
+            {
+                MinX = value.x;
+                MinY = value.y;
+                MinZ = value.z;
+            }
+        }
+
+        public Vector3 Max
+        {
+            get => new Vector3(MaxX, MaxY, MaxZ);
+            set
+            {
+                MaxX = value.x;
+                MaxY = value.y;
+                MaxZ = value.z;
+            }
+        }
+
+        public bool Valid
+        {
+            get =>
+                !(float.IsNaN(MinX) || float.IsNaN(MaxX) || float.IsInfinity(MinX) || float.IsInfinity(MaxX) ||
+                    float.IsNaN(MinY) || float.IsNaN(MaxY) || float.IsInfinity(MinY) || float.IsInfinity(MaxY) ||
+                    float.IsNaN(MinZ) || float.IsNaN(MaxZ) || float.IsInfinity(MinZ) || float.IsInfinity(MaxZ));
+        }
+
+        public void Reset()
+        {
+            this = Empty;
+        }
+
+        public void Extend(Vector3 point)
+        {
+            MinX = Mathf.Min(MinX, point.x);
+            MinY = Mathf.Min(MinY, point.y);
+            MinZ = Mathf.Min(MinZ, point.z);
+
+            MaxX = Mathf.Max(MaxX, point.x);
+            MaxY = Mathf.Max(MaxY, point.y);
+            MaxZ = Mathf.Max(MaxZ, point.z);
+        }
+
+        public void Translate(Vector3 point)
+        {
+            MinX += point.x;
+            MinY += point.y;
+            MinZ += point.z;
+
+            MaxX += point.x;
+            MaxY += point.y;
+            MaxZ += point.z;
+        }
+
+        public void Extrude(Vector3 size)
+        {
+            float oldMinX = MinX;
+            float oldMinY = MinY;
+            float oldMinZ = MinZ;
+
+            float oldMaxX = MaxX;
+            float oldMaxY = MaxY;
+            float oldMaxZ = MaxZ;
+
+            MinX = Mathf.Min(MinX, oldMinX + size.x);
+            MinY = Mathf.Min(MinY, oldMinY + size.y);
+            MinZ = Mathf.Min(MinZ, oldMinZ + size.z);
+
+            MinX = Mathf.Min(MinX, oldMaxX + size.x);
+            MinY = Mathf.Min(MinY, oldMaxY + size.y);
+            MinZ = Mathf.Min(MinZ, oldMaxZ + size.z);
+
+            MaxX = Mathf.Max(MaxX, oldMinX + size.x);
+            MaxY = Mathf.Max(MaxY, oldMinY + size.y);
+            MaxZ = Mathf.Max(MaxZ, oldMinZ + size.z);
+
+            MaxX = Mathf.Max(MaxX, oldMaxX + size.x);
+            MaxY = Mathf.Max(MaxY, oldMaxY + size.y);
+            MaxZ = Mathf.Max(MaxZ, oldMaxZ + size.z);
+        }
+
+        public void Add(AABB other)
+        {
+            Extend(new Vector3(other.MinX, other.MinY, other.MinZ));
+            Extend(new Vector3(other.MaxX, other.MaxY, other.MaxZ));
+        }
+
+        public void Add(AABB other, Vector3 offset)
+        {
+            Extend(new Vector3(other.MinX + offset.x, other.MinY + offset.y, other.MinZ + offset.z));
+            Extend(new Vector3(other.MaxX + offset.x, other.MaxY + offset.y, other.MaxZ + offset.z));
+        }
+
+        public bool IsEmpty()
+        {
+            return float.IsInfinity(MinX) ||
+                float.IsInfinity(MinY) ||
+                float.IsInfinity(MinZ) ||
+                float.IsInfinity(MaxX) ||
+                float.IsInfinity(MaxY) ||
+                float.IsInfinity(MaxZ);
+        }
+
+        public Vector3[] GetCorners()
+        {
+            if(MinX == MaxX)
+            {
+                if(MinY == MaxY)
+                {
+                    return MinZ == MaxZ ? new[] { new Vector3(MinX, MinY, MinZ) } : new[] { new Vector3(MinX, MinY, MinZ), new Vector3(MinX, MinY, MaxZ) };
+                }
+
+                if(MinZ == MaxZ)
+                {
+                    return new[] { new Vector3(MinX, MinY, MinZ), new Vector3(MinX, MaxY, MinZ), new Vector3(MinX, MinY, MaxZ), new Vector3(MinX, MaxY, MaxZ) };
+                }
+
+                return new[] { new Vector3(MinX, MinY, MinZ), new Vector3(MinX, MaxY, MinZ) };
+            }
+
+            if(MinY == MaxY)
+            {
+                if(MinZ == MaxZ)
+                {
+                    return new[] { new Vector3(MinX, MaxY, MinZ), new Vector3(MaxX, MaxY, MinZ) };
+                }
+
+                return new[] { new Vector3(MinX, MaxY, MinZ), new Vector3(MaxX, MaxY, MinZ), new Vector3(MinX, MaxY, MaxZ), new Vector3(MaxX, MaxY, MaxZ) };
+            }
+
+            return new[] { new Vector3(MinX, MinY, MinZ), new Vector3(MinX, MaxY, MinZ), new Vector3(MaxX, MaxY, MinZ), new Vector3(MaxX, MinY, MinZ), new Vector3(MinX, MinY, MaxZ), new Vector3(MinX, MaxY, MaxZ), new Vector3(MaxX, MaxY, MaxZ), new Vector3(MaxX, MinY, MaxZ) };
+        }
+
+        public Vector3[] GetAllCorners()
+        {
+            return new[] { new Vector3(MinX, MinY, MinZ), new Vector3(MinX, MaxY, MinZ), new Vector3(MaxX, MaxY, MinZ), new Vector3(MaxX, MinY, MinZ), new Vector3(MinX, MinY, MaxZ), new Vector3(MinX, MaxY, MaxZ), new Vector3(MaxX, MaxY, MaxZ), new Vector3(MaxX, MinY, MaxZ) };
+        }
+
+        public override string ToString()
+        {
+            return $"{new Vector3(MinX, MinY, MinZ)} {new Vector3(MaxX, MaxY, MaxZ)}";
+        }
+    }
+}

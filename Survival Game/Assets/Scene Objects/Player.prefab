@@ -192,6 +192,8 @@ GameObject:
   - component: {fileID: 1071194610185180260}
   - component: {fileID: 2239137747216536846}
   - component: {fileID: 653671386571751003}
+  - component: {fileID: 6070088352668492967}
+  - component: {fileID: 5293560037265828685}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -419,10 +421,10 @@ MonoBehaviour:
   MaxDistance: 3
   GrabbleObjects:
     serializedVersion: 2
-    m_Bits: 2048
+    m_Bits: 2560
   Holding: {fileID: 2152071551414436766}
   Input: {fileID: 8561885992643094246, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
-  HoldingForce: 40
+  HoldingForce: 100
 --- !u!54 &7065478060487723383
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -514,7 +516,6 @@ MonoBehaviour:
   - {fileID: 2288553043517362758}
   - {fileID: 2981097375825106395}
   - {fileID: 4987941901833453496}
-  - {fileID: 6769982548036079722}
   - {fileID: 3397220839228693625}
   - {fileID: 6570328295699185776}
   PlayerAnimator: {fileID: 6862027366501589979}
@@ -530,6 +531,37 @@ MonoBehaviour:
   - {fileID: 407190756574665463}
   - {fileID: 239483969197795985}
   Camera: {fileID: 7713244209576203723}
+--- !u!114 &6070088352668492967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 508096459083226863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b374527484e203e4ea636213f78cfc7c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  RaycastDistance: 2
+  Layermasks:
+    serializedVersion: 2
+    m_Bits: 65536
+  Interact: {fileID: 1781555164194001046, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
+--- !u!114 &5293560037265828685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 508096459083226863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16c8137b5f12f594ab2e5842dae581c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  MaxRaycastDistance: 3
+  Interact: {fileID: 1781555164194001046, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
 --- !u!1 &891139122347367498
 GameObject:
   m_ObjectHideFlags: 0
@@ -1166,9 +1198,9 @@ MonoBehaviour:
   LockButton: {fileID: 5920165159552438569, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
   MouseState: {fileID: 4188605852249543898, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
   MouseLook: {x: 0, y: 0}
-  xMax: 90
-  xMin: -180
-  Senstivity: 0.5
+  xMax: 180
+  xMin: -360
+  Senstivity: 0.25
   Player: {fileID: 2671876580995534837}
 --- !u!1 &1508726435574211325
 GameObject:

@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
@@ -34,13 +35,18 @@ public class Kill_Zombie : MonoBehaviour
        // AddBullet();
 
         setRaycastForEachBullet();
-
+        RemoveBulletsIfNull();
         
 
     }
 
 
-    
+    private void RemoveBulletsIfNull()
+    {
+        
+        
+    }
+
 
     private void setRaycastForEachBullet()
     {
@@ -48,11 +54,15 @@ public class Kill_Zombie : MonoBehaviour
    
 foreach (GameObject Bullet in bullets)
         {
-                //Makes A ray that is from the Bullet To the bullets Foward
+            if (Bullet != null)
+            {
+//Makes A ray that is from the Bullet To the bullets Foward
                
                 RaycastHit TempHit = Makeraycast(Bullet);
                 //if (TempHit.collider != null) Debug.Log(TempHit.collider);
                 killZombie(TempHit,Bullet.GetComponent<Rigidbody>());
+            }
+                
                 
         }
     }
@@ -84,11 +94,7 @@ if (TempHit.collider != null && TempHit.collider.CompareTag("Zombie") && Bullet.
 
     private void OnDrawGizmos()
     {
-        Gizmos.color = Color.red;
-        foreach (GameObject Bullet in bullets)
-        {
-            Gizmos.DrawCube(Bullet.transform.position, HalfExtents); 
-        }
+        
        
     }
 

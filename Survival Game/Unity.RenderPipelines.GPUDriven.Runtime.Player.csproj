@@ -88,7 +88,7 @@
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@bbba1f0c681e\Runtime\GPUDriven\CoreDataSystems\InstanceTransformUpdateDefs.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@bbba1f0c681e\Runtime\GPUDriven\Utilities\GPUResidentUtils.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@bbba1f0c681e\Runtime\GPUDriven\Utilities\JaggedJobRangeBurst.cs" />
-    <Compile Include="Library\PackageCache\com.prenominal.realtimecsg@2c2270858b2a\Editor\UnityWrappers\ObjectDispatcherWrapper.cs" />
+    <Compile Include="Packages\com.prenominal.realtimecsg\Editor\UnityWrappers\ObjectDispatcherWrapper.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@bbba1f0c681e\Runtime\GPUDriven\Culling\OcclusionCullingCommon.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@bbba1f0c681e\Runtime\GPUDriven\Utilities\JaggedJobRange.cs" />
     <Compile Include="Library\PackageCache\com.unity.render-pipelines.core@bbba1f0c681e\Runtime\GPUDriven\Culling\OcclusionCullingCommonShaderVariables.cs" />
@@ -129,7 +129,7 @@
     <None Include="Library\PackageCache\com.unity.render-pipelines.core@bbba1f0c681e\Runtime\GPUDriven\Culling\OcclusionCullingDebugShaderVariables.cs.hlsl" />
     <None Include="Library\PackageCache\com.unity.render-pipelines.core@bbba1f0c681e\Runtime\GPUDriven\Culling\OcclusionTestCommon.hlsl" />
     <None Include="Library\PackageCache\com.unity.render-pipelines.core@bbba1f0c681e\Runtime\GPUDriven\Culling\InstanceOcclusionCullerShaderVariables.cs.hlsl" />
-    <None Include="Library\PackageCache\com.prenominal.realtimecsg@2c2270858b2a\Editor\UnityWrappers\GPUDriven.asmref" />
+    <None Include="Packages\com.prenominal.realtimecsg\Editor\UnityWrappers\GPUDriven.asmref" />
     <None Include="Library\PackageCache\com.unity.render-pipelines.core@bbba1f0c681e\Runtime\GPUDriven\CoreDataSystems\InstanceWindDataUpdateDefs.cs.hlsl" />
     <None Include="Library\PackageCache\com.unity.render-pipelines.core@bbba1f0c681e\Runtime\GPUDriven\Culling\OcclusionCullingCommon.hlsl" />
     <None Include="Library\PackageCache\com.unity.render-pipelines.core@bbba1f0c681e\Runtime\GPUDriven\Culling\OcclusionCullingCommonShaderVariables.cs.hlsl" />

@@ -65,17 +65,24 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.5.10f1\Editor\Data\BCLExtensions\TargetingPacks\netstandard2.1\analyzers\dotnet\roslyn4.0\cs\System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Scene Objects\Scripts\Open.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\ItemInfoScript\ItemInfo.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextEventHandler.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\AdjustGraphics.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\EnvMapAnimator.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_A.cs" />
+    <Compile Include="Assets\Free Wood Door Pack\Script\Door.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\Health.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\ObjectiveManager.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\CameraScript.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\Follow_Player.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark02.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\ShowHealth.cs" />
+    <Compile Include="Assets\InventoryManager.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\TriggerDialougeAtHItbox.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\Die.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\Enemy_Controller.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\PlayerInventory.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_ExampleScript_01.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMPro_InstructionOverlay.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeB.cs" />
@@ -85,56 +92,59 @@
     <Compile Include="Assets\Scene Objects\Weapons\WeaponScript.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexJitter.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\AttackPlayer.cs" />
-    <Compile Include="Assets\NewBehaviourScript.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\Kill_Zombie.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\LookAround.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_UiFrameRateCounter.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexZoom.cs" />
+    <Compile Include="Assets\Free Wood Door Pack\Script\FPSController.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\NewBehaviourScript.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_B.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SkewTextExample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\WarpTextExample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ShaderPropAnimator.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\DialougeScripts\DialogeScrips.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\DialougeManagerr.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextInfoDebugTool.cs" />
-    <Compile Include="Assets\DestroyOnHit.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs" />
-    <Compile Include="Assets\AddDialougeAtButton.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\KillPlayerIfTouched.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01_UGUI.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SimpleScript.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark04.cs" />
-    <Compile Include="Assets\PickUpObjects.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\PickUpObjects.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ChatController.cs" />
-    <Compile Include="Assets\Button_To_Door.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_DigitValidator.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_FrameRateCounter.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\Button_To_Door.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\AddDialougeAtButton.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshSpawner.cs" />
-    <Compile Include="Assets\DialougeTrigger.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\DestroyOnHit.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\controllAnimations.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\OpenCabinets.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\Move_Script.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\Collsiion.cs" />
-    <Compile Include="Assets\ObjectiveManager.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\wegrrevtbs.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\CameraController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
-    <Compile Include="Assets\Die_Player.cs" />
-    <Compile Include="Assets\CheckPushed.cs" />
+    <Compile Include="Assets\HoldItemInfo.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\pushBack.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\Die_Player.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\DialougeTrigger.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexColorCycler.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ObjectSpin.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_PhoneNumberValidator.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\CheckPushed.cs" />
+    <Compile Include="Assets\Free Wood Door Pack\Script\CameraOpenDoor.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextConsoleSimulator.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TeleType.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextEventCheck.cs" />
-    <Compile Include="Assets\TriggerDialougeAtHItbox.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\Shoot_Weapon.cs" />
-    <Compile Include="Assets\DialougeManagerr.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshProFloatingText.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\OpenCanvas.cs" />
-    <Compile Include="Assets\wegrrevtbs.cs" />
+    <Compile Include="Assets\Scene Objects\Scripts\DoorCheck.cs" />
     <Compile Include="Assets\Scene Objects\Scripts\PickUpScript.cs" />
-    <Compile Include="Assets\KillPlayerIfTouched.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
@@ -145,6 +155,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />
     <None Include="Assets\TextMesh Pro\Examples &amp; Extras\Fonts\Oswald-Bold - OFL.txt" />
     <None Include="Assets\TextMesh Pro\Examples &amp; Extras\Fonts\Roboto-Bold - AFL.txt" />
+    <None Include="Assets\Kitchen Asset\README.txt" />
     <None Include="Assets\TextMesh Pro\Examples &amp; Extras\Fonts\Anton OFL.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
@@ -1337,6 +1348,10 @@
       <Project>{11E49EAA-A0D7-687D-8BB5-3B844F581E35}</Project>
       <Name>Unity.InputSystem.ForUI.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="AYellowpaper.SerializedCollections.Editor.csproj">
+      <Project>{8E08523C-73CE-815D-BE0D-45C3AD58C6F1}</Project>
+      <Name>AYellowpaper.SerializedCollections.Editor</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.Splines.Editor.csproj">
       <Project>{E9CEB351-EFFE-E56B-A6C3-B0AEF7B62FC2}</Project>
       <Name>Unity.Splines.Editor</Name>
@@ -1408,6 +1423,10 @@
     <ProjectReference Include="Unity.Cinemachine.csproj">
       <Project>{FD46AA7E-B38C-507E-F1AE-2E045944C1D4}</Project>
       <Name>Unity.Cinemachine</Name>
+    </ProjectReference>
+    <ProjectReference Include="AYellowpaper.SerializedCollections.csproj">
+      <Project>{9D095921-A8B6-6E08-886B-2B699CAC1657}</Project>
+      <Name>AYellowpaper.SerializedCollections</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Animation.Rigging.csproj">
       <Project>{963361E4-89B8-70C2-6E5D-CB0EC2BA2558}</Project>

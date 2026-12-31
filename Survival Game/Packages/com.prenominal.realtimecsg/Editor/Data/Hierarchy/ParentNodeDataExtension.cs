@@ -1,0 +1,284 @@
+﻿using System.Collections.Generic;
+using UnityEngine;
+using RealtimeCSG.Components;
+
+namespace RealtimeCSG
+{
+    internal static class ParentNodeDataExtensions
+    {
+        // returns true on success
+        internal static bool RemoveNode(HierarchyItem node, ParentNodeData top)
+        {
+            if(node.parent == null)
+            {
+                return false;
+            }
+
+            // on each level remove self from parent.
+            // if it doesn't have any childNodes left, remove itself from it's parent
+            HierarchyItem iterator = node;
+
+            do
+            {
+                HierarchyItem parent = iterator.parent;
+
+                if(parent == null)
+                {
+                    break;
+                }
+
+                parent.RemoveChildItem(iterator);
+
+                if(parent == top)
+                {
+                    break;
+                }
+
+                iterator = parent;
+            }
+            while(iterator.childNodes.Length == 0);
+
+            node.parent          = null;
+            top.childrenModified = true;
+
+            return true;
+        }
+
+        // returns true when modified
+        internal static bool UpdateNodePosition(HierarchyItem node, ParentNodeData top)
+        {
+            // on each level, compare sibling position to nodes before and after it.
+            // if it's different, remove self and find new position in array.
+            // continue to next parent.
+            HierarchyItem iteratorParent = node.parent;
+
+            if(iteratorParent == null)
+            {
+                AddNode(node, top);
+                top.childrenModified = true;
+
+                return true;
+            }
+
+            int currentLoopCount = HierarchyItem.CurrentLoopCount;
+
+            HierarchyItem iterator = node;
+
+            while(iteratorParent != null)
+            {
+                int iteratorTransformID = iterator.transformID;
+
+                if(iteratorTransformID == 0)
+                {
+                    Debug.LogWarning("iterator_transform == null");
+                }
+                else if(iterator.lastLoopCount != currentLoopCount)
+                {
+                    Transform iteratorTransform = iterator.transform;
+
+                    int iteratorParentTransformID = iteratorTransform.parent == null ? 0 : iteratorTransform.parent.GetIntegerID();
+
+                    // Compare the unity parent transform to the stored parent transform
+                    if(iteratorParent.transformID != iteratorParentTransformID)
+                    {
+                        int defaultCSGInstanceID = 0;
+
+                        CSGModel defaultCSGModel = InternalCSGModelManager.GetDefaultCSGModelForObject(iteratorTransform);
+
+                        if(defaultCSGModel != null &&
+                           defaultCSGModel.transform != null)
+                        {
+                            defaultCSGInstanceID = defaultCSGModel.transform.GetIntegerID();
+                        }
+
+                        if(defaultCSGInstanceID == 0 || defaultCSGInstanceID != iteratorParent.transformID)
+                        {
+                            RemoveNode(node, top);
+                            AddNode(node, top);
+                            top.childrenModified = true;
+
+                            return true;
+                        }
+                    }
+
+                    if(iterator.lastLoopCount != currentLoopCount)
+                    {
+                        iterator.cachedTransformSiblingIndex = iteratorTransform.GetSiblingIndex();
+                        iterator.lastLoopCount               = currentLoopCount;
+                    }
+
+                    // Does the child even exist in the parent transform?
+                    if(!iteratorParent.FindSiblingIndex(iterator.cachedTransformSiblingIndex, iteratorTransformID, out int iteratorChildIndex))
+                    {
+                        RemoveNode(node, top);
+                        AddNode(node, top);
+                        top.childrenModified = true;
+
+                        return true;
+                    }
+
+                    // See if the position of the child has changed ..
+                    if(iteratorChildIndex != iterator.siblingIndex)
+                    {
+                        iterator.siblingIndex = iteratorChildIndex;
+                        RemoveNode(node, top);
+                        AddNode(node, top);
+                        top.childrenModified = true;
+
+                        return true;
+                    }
+
+                    // Compare the child index to the one before and after it ..
+                    HierarchyItem[] iteratorParentChildNodes = iteratorParent.childNodes;
+                    int             iteratorSiblingIndex     = iteratorTransform.GetSiblingIndex();
+
+                    if(iteratorChildIndex > 0)
+                    {
+                        Transform prevTransform = iteratorParentChildNodes[iteratorChildIndex - 1].transform;
+
+                        if(!prevTransform)
+                        {
+                            return false;
+                        }
+
+                        int iteratorPrevSiblingIndex = prevTransform.GetSiblingIndex();
+
+                        if(iteratorPrevSiblingIndex >= iteratorSiblingIndex)
+                        {
+                            RemoveNode(node, top);
+                            AddNode(node, top);
+                            top.childrenModified = true;
+
+                            return true;
+                        }
+                    }
+                    else if(iteratorChildIndex < iteratorParentChildNodes.Length - 1)
+                    {
+                        Transform nextTransform = iteratorParentChildNodes[iteratorChildIndex + 1].transform;
+
+                        if(!nextTransform)
+                        {
+                            return false;
+                        }
+
+                        int iteratorNextSiblingIndex = nextTransform.GetSiblingIndex();
+
+                        if(iteratorNextSiblingIndex <= iteratorSiblingIndex)
+                        {
+                            RemoveNode(node, top);
+                            AddNode(node, top);
+                            top.childrenModified = true;
+
+                            return true;
+                        }
+                    }
+                }
+
+                iterator       = iteratorParent;
+                iteratorParent = iterator.parent;
+            }
+
+            return false;
+        }
+
+        // returns true on success
+        internal static bool AddNode(HierarchyItem node, ParentNodeData top)
+        {
+            if(node.parent != null)
+            {
+                return false;
+            }
+
+            if(!top.transform)
+            {
+                return false;
+            }
+
+            List<Transform> ancestors     = new List<Transform>();
+            Transform       leafTransform = node.transform;
+
+            if(leafTransform == null)
+            {
+                return false;
+            }
+
+            Transform iterator = leafTransform.parent;
+
+            while(iterator != null && iterator != top.transform)
+            {
+                ancestors.Add(iterator);
+                iterator = iterator.parent;
+            }
+
+            CSGModel defaultModel = InternalCSGModelManager.GetDefaultCSGModelForObject(iterator);
+
+            if(!defaultModel)
+            {
+                return false;
+            }
+
+            Transform defaultModelTransform = defaultModel.transform;
+
+            if(iterator == null || top.transform == null ||
+               top.transform == defaultModelTransform)
+            {
+                iterator = defaultModelTransform;
+            }
+
+            if(iterator == null)
+            {
+                node.Reset();
+                top.Reset();
+
+                return false;
+            }
+
+            HierarchyItem lastParent    = top;
+            int           ancestorDepth = ancestors.Count - 1;
+
+            while(ancestorDepth >= 0)
+            {
+                Transform ancestor = ancestors[ancestorDepth];
+
+                if(!lastParent.FindSiblingIndex(ancestor.GetSiblingIndex(), ancestor.GetIntegerID(), out int childIndex))
+                {
+                    break;
+                }
+
+                lastParent = lastParent.childNodes[childIndex];
+                ancestorDepth--;
+            }
+
+            while(ancestorDepth >= 0)
+            {
+                HierarchyItem newAncestor = new HierarchyItem();
+                newAncestor.transform   = ancestors[ancestorDepth];
+                newAncestor.transformID = newAncestor.transform.GetIntegerID();
+                newAncestor.parent      = lastParent;
+
+                if(!lastParent.AddChildItem(newAncestor))
+                {
+                    return false;
+                }
+
+                lastParent = newAncestor;
+                ancestorDepth--;
+            }
+
+            node.parent          = lastParent;
+            top.childrenModified = true;
+
+            return lastParent.AddChildItem(node);
+        }
+
+        public static bool AddNode(this ParentNodeData parentNodeData, HierarchyItem hierarchyItem)
+        {
+            return AddNode(hierarchyItem, parentNodeData);
+        }
+
+        public static bool RemoveNode(this ParentNodeData parentNodeData, HierarchyItem hierarchyItem)
+        {
+            return RemoveNode(hierarchyItem, parentNodeData);
+        }
+    }
+}

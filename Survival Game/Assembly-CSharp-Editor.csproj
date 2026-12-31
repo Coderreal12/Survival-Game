@@ -1417,6 +1417,10 @@
       <Project>{11E49EAA-A0D7-687D-8BB5-3B844F581E35}</Project>
       <Name>Unity.InputSystem.ForUI.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="AYellowpaper.SerializedCollections.Editor.csproj">
+      <Project>{8E08523C-73CE-815D-BE0D-45C3AD58C6F1}</Project>
+      <Name>AYellowpaper.SerializedCollections.Editor</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.Splines.Editor.csproj">
       <Project>{E9CEB351-EFFE-E56B-A6C3-B0AEF7B62FC2}</Project>
       <Name>Unity.Splines.Editor</Name>
@@ -1488,6 +1492,10 @@
     <ProjectReference Include="Unity.Cinemachine.csproj">
       <Project>{FD46AA7E-B38C-507E-F1AE-2E045944C1D4}</Project>
       <Name>Unity.Cinemachine</Name>
+    </ProjectReference>
+    <ProjectReference Include="AYellowpaper.SerializedCollections.csproj">
+      <Project>{9D095921-A8B6-6E08-886B-2B699CAC1657}</Project>
+      <Name>AYellowpaper.SerializedCollections</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Animation.Rigging.csproj">
       <Project>{963361E4-89B8-70C2-6E5D-CB0EC2BA2558}</Project>

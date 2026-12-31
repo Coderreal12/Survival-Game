@@ -8,11 +8,15 @@ TagManager:
   - Zombie
   - ZombieHit
   - IgnoreForplayer
+  - Cabinet Door
+  - CabinetR
+  - CabinetL
+  - Item
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - S
+  - Random Layer
   - Water
   - UI
   - Ground
@@ -21,11 +25,11 @@ TagManager:
   - Zombie
   - Bullet
   - PickupableObjects
-  - Bottom Button
+  - LayerIgnore
   - PlayerForIgnore
   - Crate
   - SliderDownForNotIgnore
-  - 
+  - Openable
   - 
   - 
   - 
