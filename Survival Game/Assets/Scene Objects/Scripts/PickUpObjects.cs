@@ -61,12 +61,9 @@ public class PickUpObjects : MonoBehaviour
         }
     }
 
-
-
     private void GetTempValues()
     {
-            
-            tempRigid = Hit.collider.GetComponent<Rigidbody>();
+                        tempRigid = Hit.collider.GetComponent<Rigidbody>();
         tempTransform = Hit.collider.GetComponent<Transform>();
     }
 
@@ -78,7 +75,6 @@ public class PickUpObjects : MonoBehaviour
         var ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
         Debug.DrawRay(ray.origin, ray.direction * MaxDistance, Color.red);
         return Physics.Raycast(ray,out Hit, MaxDistance, GrabbleObjects);
-
     }
 
     private void WhileHolding()
@@ -89,9 +85,11 @@ public class PickUpObjects : MonoBehaviour
         }
         else
         {
+            tempRigid.useGravity = false;
             var direction = Holding.position - tempTransform.position;
-            if (Hit.collider.CompareTag("Zombie")) tempRigid.AddForce(direction * HoldingForce * 3 - tempRigid.linearVelocity * 30f);
+            if (Hit.collider.CompareTag("Zombie")) tempRigid.AddForce(direction * HoldingForce * 3 - tempRigid.linearVelocity * 45f);
             else tempRigid.AddForce(direction * HoldingForce - tempRigid.linearVelocity * 22f);
+            tempRigid.angularDamping = 5f;
                         
         }
         
@@ -101,9 +99,12 @@ public class PickUpObjects : MonoBehaviour
 
     private void SetEverythingNull()
     {
+        tempRigid.useGravity = true;
+        tempRigid.angularDamping = 0f;
         tempRigid = null;
         tempTransform = null;
         GrabbingState = canGrab.Checking;
+        
     }
 
 }

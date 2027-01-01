@@ -183,7 +183,6 @@ GameObject:
   - component: {fileID: 4602148580868009705}
   - component: {fileID: 428333065036727099}
   - component: {fileID: 8425858337648546326}
-  - component: {fileID: 2288553043517362758}
   - component: {fileID: 2981097375825106395}
   - component: {fileID: 4987941901833453496}
   - component: {fileID: 6769982548036079722}
@@ -342,24 +341,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   GrabPoint: {fileID: 5222272530461585101}
---- !u!114 &2288553043517362758
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 508096459083226863}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 230607e374976b64381fdb6e33b49902, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  Bullet: {fileID: 3247168488422884961, guid: 11f13c52f3b886447b89862250648422, type: 3}
-  grabPoint: {fileID: 5222272530461585101}
-  shootPoint: {fileID: 0}
-  BulletSpeed: 60
-  fowardDirection: {fileID: 5643368646981724821}
-  fireButton: {fileID: 1120369429361536294, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
 --- !u!114 &2981097375825106395
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -513,7 +494,7 @@ MonoBehaviour:
   Scripts:
   - {fileID: 428333065036727099}
   - {fileID: 8425858337648546326}
-  - {fileID: 2288553043517362758}
+  - {fileID: 0}
   - {fileID: 2981097375825106395}
   - {fileID: 4987941901833453496}
   - {fileID: 3397220839228693625}

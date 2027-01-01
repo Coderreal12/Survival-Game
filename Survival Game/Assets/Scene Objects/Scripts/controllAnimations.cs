@@ -57,9 +57,9 @@ public class controllAnimations : MonoBehaviour
     {
         Sprinting = moveScript.giveState() == Move_Script.PlayerMovementStates.sprinting;
         Walking = moveScript.giveState() == Move_Script.PlayerMovementStates.Walking;
-        Holding = gunScript.giveState() == PickUpScript.weaponState.HasItemEquiped;
+        
         falling = moveScript.giveState() == Move_Script.PlayerMovementStates.Falling;
-        inverseWeight = gunScript.giveState() == PickUpScript.weaponState.HasItemEquiped ? 1 : 0;
+        //inverseWeight = gunScript.giveState() == PickUpScript.weaponState.HasItemEquiped ? 1 : 0;
         Sliding = moveScript.giveState() == Move_Script.PlayerMovementStates.Sliding;
         CrouchingIdle = moveScript.crawlingStates == Move_Script.CrawlingStates.CrawlingIdle;
         CrouchingMove = moveScript.crawlingStates == Move_Script.CrawlingStates.Crawling;
